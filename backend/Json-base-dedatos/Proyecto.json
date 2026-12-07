@@ -1,0 +1,3089 @@
+{
+  "tables": [
+    {
+      "id": 1,
+      "name": "rol",
+      "areaId": null,
+      "x": 300,
+      "y": 40,
+      "width": 260,
+      "fields": [
+        {
+          "id": 1,
+          "name": "id_rol",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 2,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "60"
+        },
+        {
+          "id": 3,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 4,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 5,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Catálogo de roles. En el diagrama original aparece como “Rol”.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 2,
+      "name": "usuario",
+      "areaId": null,
+      "x": 650,
+      "y": 40,
+      "width": 260,
+      "fields": [
+        {
+          "id": 6,
+          "name": "id_usuario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 7,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "120"
+        },
+        {
+          "id": 8,
+          "name": "correo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "150"
+        },
+        {
+          "id": 9,
+          "name": "telefono",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 10,
+          "name": "contrasena_hash",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "255"
+        },
+        {
+          "id": 11,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 12,
+          "name": "ultimo_acceso",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 13,
+          "name": "rol",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "60"
+        },
+        {
+          "id": 14,
+          "name": "id_rol",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 15,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 16,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 17,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Entidad base de usuarios; id_rol referencia rol.id_rol.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 3,
+      "name": "administrador",
+      "areaId": null,
+      "x": 1000,
+      "y": 40,
+      "width": 260,
+      "fields": [
+        {
+          "id": 18,
+          "name": "id_usuario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "PK y FK a usuario.id_usuario; implementa ES-UN"
+        },
+        {
+          "id": 19,
+          "name": "nivel_acceso",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "60"
+        }
+      ],
+      "comment": "Subtipo ES-UN de usuario. id_usuario se incorpora como PK/FK para implementar la especialización.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 4,
+      "name": "secretaria",
+      "areaId": null,
+      "x": 1350,
+      "y": 40,
+      "width": 260,
+      "fields": [
+        {
+          "id": 20,
+          "name": "id_usuario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "PK y FK a usuario.id_usuario; implementa ES-UN"
+        },
+        {
+          "id": 21,
+          "name": "zona_ventas",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 22,
+          "name": "meta_mensual",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        }
+      ],
+      "comment": "Subtipo ES-UN de usuario. id_usuario se incorpora como PK/FK para implementar la especialización.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 5,
+      "name": "disenador",
+      "areaId": null,
+      "x": 1700,
+      "y": 40,
+      "width": 260,
+      "fields": [
+        {
+          "id": 23,
+          "name": "id_usuario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "PK y FK a usuario.id_usuario; implementa ES-UN"
+        },
+        {
+          "id": 24,
+          "name": "especialidad",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 25,
+          "name": "software",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "150"
+        }
+      ],
+      "comment": "Subtipo ES-UN de usuario. id_usuario se incorpora como PK/FK para implementar la especialización.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 6,
+      "name": "personal_taller",
+      "areaId": null,
+      "x": 2050,
+      "y": 40,
+      "width": 260,
+      "fields": [
+        {
+          "id": 26,
+          "name": "id_usuario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "PK y FK a usuario.id_usuario; implementa ES-UN"
+        },
+        {
+          "id": 27,
+          "name": "especialidad",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 28,
+          "name": "turno",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "40"
+        }
+      ],
+      "comment": "Subtipo ES-UN de usuario. id_usuario se incorpora como PK/FK para implementar la especialización.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 7,
+      "name": "cliente",
+      "areaId": null,
+      "x": 0,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 29,
+          "name": "id_cliente",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 30,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "120"
+        },
+        {
+          "id": 31,
+          "name": "empresa",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "150"
+        },
+        {
+          "id": 32,
+          "name": "nit_ci",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 33,
+          "name": "telefono",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 34,
+          "name": "correo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "150"
+        },
+        {
+          "id": 35,
+          "name": "direccion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "255"
+        },
+        {
+          "id": 36,
+          "name": "fecha_registro",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 37,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 38,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 39,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 8,
+      "name": "pedido",
+      "areaId": null,
+      "x": 350,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 40,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 41,
+          "name": "codigo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "40"
+        },
+        {
+          "id": 42,
+          "name": "fecha_pedido",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 43,
+          "name": "fecha_entrega",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 44,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 45,
+          "name": "prioridad",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "20"
+        },
+        {
+          "id": 46,
+          "name": "total",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 47,
+          "name": "saldo",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 48,
+          "name": "dias_restantes",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 49,
+          "name": "id_cliente",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 50,
+          "name": "id_secretaria",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 51,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 52,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 9,
+      "name": "diseno",
+      "areaId": null,
+      "x": 700,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 53,
+          "name": "id_diseno",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 54,
+          "name": "version",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 55,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 56,
+          "name": "fecha_inicio",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 57,
+          "name": "fecha_aprobacion",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 58,
+          "name": "observaciones",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 59,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 60,
+          "name": "id_usuario_disenador",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 61,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 62,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 10,
+      "name": "orden_trabajo",
+      "areaId": null,
+      "x": 1050,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 63,
+          "name": "id_tarea",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 64,
+          "name": "tipo_tarea",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 65,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 66,
+          "name": "fecha_asignacion",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 67,
+          "name": "fecha_fin",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 68,
+          "name": "avance_pct",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "5,2"
+        },
+        {
+          "id": 69,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 70,
+          "name": "id_usuario_asigna",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 71,
+          "name": "id_usuario_ejecuta",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 72,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 73,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 11,
+      "name": "material",
+      "areaId": null,
+      "x": 1400,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 74,
+          "name": "id_material",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 75,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "120"
+        },
+        {
+          "id": 76,
+          "name": "descripcion",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 77,
+          "name": "unidad",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 78,
+          "name": "stock_actual",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 79,
+          "name": "stock_minimo",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 80,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 81,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 82,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 12,
+      "name": "tipo_trabajo",
+      "areaId": null,
+      "x": 1750,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 83,
+          "name": "id_tipo_trabajo",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 84,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "120"
+        },
+        {
+          "id": 85,
+          "name": "unidad_medida",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 86,
+          "name": "precio_base",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 87,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 88,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 89,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 90,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 13,
+      "name": "detalle_pedido",
+      "areaId": null,
+      "x": 2100,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 91,
+          "name": "id_detalle",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 92,
+          "name": "descripcion",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 93,
+          "name": "cantidad",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 94,
+          "name": "ancho",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "10,2"
+        },
+        {
+          "id": 95,
+          "name": "alto",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "10,2"
+        },
+        {
+          "id": 96,
+          "name": "profundidad",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "10,2"
+        },
+        {
+          "id": 97,
+          "name": "unidad_medida",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 98,
+          "name": "precio_unitario",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 99,
+          "name": "medida_calculada",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 100,
+          "name": "subtotal",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 101,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 102,
+          "name": "id_tipo_trabajo",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 103,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 104,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 14,
+      "name": "archivo_adjunto",
+      "areaId": null,
+      "x": 2450,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 105,
+          "name": "id_archivo",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 106,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "180"
+        },
+        {
+          "id": 107,
+          "name": "tipo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "50"
+        },
+        {
+          "id": 108,
+          "name": "ruta_archivo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "500"
+        },
+        {
+          "id": 109,
+          "name": "version",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 110,
+          "name": "fecha_carga",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 111,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 112,
+          "name": "id_diseno",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 113,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 114,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 15,
+      "name": "movimiento_inventario",
+      "areaId": null,
+      "x": 2800,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 115,
+          "name": "id_movimiento",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 116,
+          "name": "tipo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 117,
+          "name": "cantidad",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 118,
+          "name": "fecha",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 119,
+          "name": "motivo",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 120,
+          "name": "id_tarea",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 121,
+          "name": "id_material",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 122,
+          "name": "id_usuario_taller",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Registro histórico de movimientos de inventario.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 16,
+      "name": "proveedor",
+      "areaId": null,
+      "x": 3150,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 123,
+          "name": "id_proveedor",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 124,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "150"
+        },
+        {
+          "id": 125,
+          "name": "tipo_insumo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 126,
+          "name": "telefono",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 127,
+          "name": "correo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "150"
+        },
+        {
+          "id": 128,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 129,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 130,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 131,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 17,
+      "name": "proforma",
+      "areaId": null,
+      "x": 3500,
+      "y": 430,
+      "width": 260,
+      "fields": [
+        {
+          "id": 132,
+          "name": "id_proforma",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 133,
+          "name": "numero",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "50"
+        },
+        {
+          "id": 134,
+          "name": "fecha_emision",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 135,
+          "name": "validez_dias",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 136,
+          "name": "archivo_pdf",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "500"
+        },
+        {
+          "id": 137,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 138,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 139,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 140,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Entidad rotulada “cotizacion / proforma” en el diagrama; se usa proforma como nombre de tabla.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 18,
+      "name": "pago",
+      "areaId": null,
+      "x": 0,
+      "y": 900,
+      "width": 260,
+      "fields": [
+        {
+          "id": 141,
+          "name": "id_pago",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 142,
+          "name": "fecha",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 143,
+          "name": "monto",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 144,
+          "name": "tipo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "40"
+        },
+        {
+          "id": 145,
+          "name": "metodo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "40"
+        },
+        {
+          "id": 146,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Registro de pagos.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 19,
+      "name": "recibo_interno",
+      "areaId": null,
+      "x": 350,
+      "y": 900,
+      "width": 260,
+      "fields": [
+        {
+          "id": 147,
+          "name": "id_recibo",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 148,
+          "name": "numero",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "50"
+        },
+        {
+          "id": 149,
+          "name": "fecha_emision",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 150,
+          "name": "archivo_pdf",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "500"
+        },
+        {
+          "id": 151,
+          "name": "id_pago",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 20,
+      "name": "notificacion_interna",
+      "areaId": null,
+      "x": 700,
+      "y": 900,
+      "width": 260,
+      "fields": [
+        {
+          "id": 152,
+          "name": "id_notificacion",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 153,
+          "name": "tipo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "40"
+        },
+        {
+          "id": 154,
+          "name": "mensaje",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 155,
+          "name": "fecha",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 156,
+          "name": "leido",
+          "type": "TINYINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Booleano: 0 = no, 1 = sí"
+        },
+        {
+          "id": 157,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 158,
+          "name": "id_usuario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 21,
+      "name": "envio_comunicacion",
+      "areaId": null,
+      "x": 1050,
+      "y": 900,
+      "width": 260,
+      "fields": [
+        {
+          "id": 159,
+          "name": "id_envio",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 160,
+          "name": "canal",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 161,
+          "name": "destinatario",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "180"
+        },
+        {
+          "id": 162,
+          "name": "asunto",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "200"
+        },
+        {
+          "id": 163,
+          "name": "fecha_envio",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 164,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 165,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 22,
+      "name": "alerta",
+      "areaId": null,
+      "x": 1400,
+      "y": 900,
+      "width": 260,
+      "fields": [
+        {
+          "id": 166,
+          "name": "id_alerta",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 167,
+          "name": "tipo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "50"
+        },
+        {
+          "id": 168,
+          "name": "nivel_urgencia",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 169,
+          "name": "fecha_generacion",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 170,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 171,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    },
+    {
+      "id": 23,
+      "name": "proveedor_material",
+      "areaId": null,
+      "x": 1750,
+      "y": 900,
+      "width": 260,
+      "fields": [
+        {
+          "id": 172,
+          "name": "id_proveedor_material",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 173,
+          "name": "id_proveedor",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 174,
+          "name": "id_material",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 175,
+          "name": "precio_compra",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 176,
+          "name": "fecha_compra",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 177,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 178,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Tabla asociativa derivada de la relación N:M “suministra”; conserva sus atributos precio_compra y fecha_compra.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#dceaf7"
+    }
+  ],
+  "relationships": [
+    {
+      "startTableId": 1,
+      "startFieldId": 1,
+      "endTableId": 2,
+      "endFieldId": 14,
+      "name": "tiene_rol",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 1,
+      "fields": [
+        {
+          "startFieldId": 1,
+          "endFieldId": 14
+        }
+      ]
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 3,
+      "endFieldId": 18,
+      "name": "es_un_administrador",
+      "cardinality": "one_to_one",
+      "updateConstraint": "Cascade",
+      "deleteConstraint": "Cascade",
+      "id": 2,
+      "fields": [
+        {
+          "startFieldId": 6,
+          "endFieldId": 18
+        }
+      ]
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 4,
+      "endFieldId": 20,
+      "name": "es_un_secretaria",
+      "cardinality": "one_to_one",
+      "updateConstraint": "Cascade",
+      "deleteConstraint": "Cascade",
+      "id": 3,
+      "fields": [
+        {
+          "startFieldId": 6,
+          "endFieldId": 20
+        }
+      ]
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 5,
+      "endFieldId": 23,
+      "name": "es_un_disenador",
+      "cardinality": "one_to_one",
+      "updateConstraint": "Cascade",
+      "deleteConstraint": "Cascade",
+      "id": 4,
+      "fields": [
+        {
+          "startFieldId": 6,
+          "endFieldId": 23
+        }
+      ]
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 6,
+      "endFieldId": 26,
+      "name": "es_un_personal_taller",
+      "cardinality": "one_to_one",
+      "updateConstraint": "Cascade",
+      "deleteConstraint": "Cascade",
+      "id": 5,
+      "fields": [
+        {
+          "startFieldId": 6,
+          "endFieldId": 26
+        }
+      ]
+    },
+    {
+      "startTableId": 7,
+      "startFieldId": 29,
+      "endTableId": 8,
+      "endFieldId": 49,
+      "name": "hace",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 6,
+      "fields": [
+        {
+          "startFieldId": 29,
+          "endFieldId": 49
+        }
+      ]
+    },
+    {
+      "startTableId": 4,
+      "startFieldId": 20,
+      "endTableId": 8,
+      "endFieldId": 50,
+      "name": "registra",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 7,
+      "fields": [
+        {
+          "startFieldId": 20,
+          "endFieldId": 50
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 13,
+      "endFieldId": 101,
+      "name": "tiene",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 8,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 101
+        }
+      ]
+    },
+    {
+      "startTableId": 12,
+      "startFieldId": 83,
+      "endTableId": 13,
+      "endFieldId": 102,
+      "name": "define",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 9,
+      "fields": [
+        {
+          "startFieldId": 83,
+          "endFieldId": 102
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 17,
+      "endFieldId": 138,
+      "name": "genera",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 10,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 138
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 18,
+      "endFieldId": 146,
+      "name": "recibe",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 11,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 146
+        }
+      ]
+    },
+    {
+      "startTableId": 18,
+      "startFieldId": 141,
+      "endTableId": 19,
+      "endFieldId": 151,
+      "name": "respalda",
+      "cardinality": "one_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 12,
+      "fields": [
+        {
+          "startFieldId": 141,
+          "endFieldId": 151
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 14,
+      "endFieldId": 111,
+      "name": "adjunta",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 13,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 111
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 9,
+      "endFieldId": 59,
+      "name": "requiere",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 14,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 59
+        }
+      ]
+    },
+    {
+      "startTableId": 5,
+      "startFieldId": 23,
+      "endTableId": 9,
+      "endFieldId": 60,
+      "name": "elabora",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 15,
+      "fields": [
+        {
+          "startFieldId": 23,
+          "endFieldId": 60
+        }
+      ]
+    },
+    {
+      "startTableId": 9,
+      "startFieldId": 53,
+      "endTableId": 14,
+      "endFieldId": 112,
+      "name": "incluye",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 16,
+      "fields": [
+        {
+          "startFieldId": 53,
+          "endFieldId": 112
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 10,
+      "endFieldId": 69,
+      "name": "origina",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 17,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 69
+        }
+      ]
+    },
+    {
+      "startTableId": 3,
+      "startFieldId": 18,
+      "endTableId": 10,
+      "endFieldId": 70,
+      "name": "asigna",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 18,
+      "fields": [
+        {
+          "startFieldId": 18,
+          "endFieldId": 70
+        }
+      ]
+    },
+    {
+      "startTableId": 6,
+      "startFieldId": 26,
+      "endTableId": 10,
+      "endFieldId": 71,
+      "name": "ejecuta",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 19,
+      "fields": [
+        {
+          "startFieldId": 26,
+          "endFieldId": 71
+        }
+      ]
+    },
+    {
+      "startTableId": 10,
+      "startFieldId": 63,
+      "endTableId": 15,
+      "endFieldId": 120,
+      "name": "consume",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 20,
+      "fields": [
+        {
+          "startFieldId": 63,
+          "endFieldId": 120
+        }
+      ]
+    },
+    {
+      "startTableId": 11,
+      "startFieldId": 74,
+      "endTableId": 15,
+      "endFieldId": 121,
+      "name": "afecta",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 21,
+      "fields": [
+        {
+          "startFieldId": 74,
+          "endFieldId": 121
+        }
+      ]
+    },
+    {
+      "startTableId": 6,
+      "startFieldId": 26,
+      "endTableId": 15,
+      "endFieldId": 122,
+      "name": "registra",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 22,
+      "fields": [
+        {
+          "startFieldId": 26,
+          "endFieldId": 122
+        }
+      ]
+    },
+    {
+      "startTableId": 16,
+      "startFieldId": 123,
+      "endTableId": 23,
+      "endFieldId": 173,
+      "name": "suministra",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 23,
+      "fields": [
+        {
+          "startFieldId": 123,
+          "endFieldId": 173
+        }
+      ]
+    },
+    {
+      "startTableId": 11,
+      "startFieldId": 74,
+      "endTableId": 23,
+      "endFieldId": 174,
+      "name": "suministra",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 24,
+      "fields": [
+        {
+          "startFieldId": 74,
+          "endFieldId": 174
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 22,
+      "endFieldId": 171,
+      "name": "genera",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 25,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 171
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 20,
+      "endFieldId": 157,
+      "name": "origina",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 26,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 157
+        }
+      ]
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 20,
+      "endFieldId": 158,
+      "name": "recibe",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 27,
+      "fields": [
+        {
+          "startFieldId": 6,
+          "endFieldId": 158
+        }
+      ]
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 21,
+      "endFieldId": 165,
+      "name": "envia",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 28,
+      "fields": [
+        {
+          "startFieldId": 40,
+          "endFieldId": 165
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "subjectAreas": [],
+  "types": [],
+  "enums": [],
+  "views": [],
+  "title": "Taller de letreros - Modelo MySQL",
+  "database": "mysql",
+  "sqlHeader": "-- Modelo generado a partir de VIZA DESING (1).drawio"
+}
