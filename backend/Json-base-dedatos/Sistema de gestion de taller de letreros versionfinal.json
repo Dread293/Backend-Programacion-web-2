@@ -4,8 +4,8 @@
       "id": 1,
       "name": "rol",
       "areaId": null,
-      "x": 300,
-      "y": 40,
+      "x": -608.8426892144585,
+      "y": -569.1881309237198,
       "width": 260,
       "fields": [
         {
@@ -82,8 +82,8 @@
       "id": 2,
       "name": "usuario",
       "areaId": null,
-      "x": 650,
-      "y": 40,
+      "x": 27.640247732508215,
+      "y": -592.2385153807546,
       "width": 260,
       "fields": [
         {
@@ -249,8 +249,8 @@
       "id": 3,
       "name": "administrador",
       "areaId": null,
-      "x": 1000,
-      "y": 40,
+      "x": 650.9515005284579,
+      "y": -671.2683062506322,
       "width": 260,
       "fields": [
         {
@@ -291,8 +291,8 @@
       "id": 4,
       "name": "secretaria",
       "areaId": null,
-      "x": 1350,
-      "y": 40,
+      "x": 1784.6640696096833,
+      "y": -667.9753224056332,
       "width": 260,
       "fields": [
         {
@@ -346,8 +346,8 @@
       "id": 5,
       "name": "disenador",
       "areaId": null,
-      "x": 1700,
-      "y": 40,
+      "x": 1502.4254914216835,
+      "y": -374.90641776866823,
       "width": 260,
       "fields": [
         {
@@ -401,8 +401,8 @@
       "id": 6,
       "name": "personal_taller",
       "areaId": null,
-      "x": 2050,
-      "y": 40,
+      "x": 1980.8487210144058,
+      "y": -259.6546839052285,
       "width": 260,
       "fields": [
         {
@@ -456,8 +456,8 @@
       "id": 7,
       "name": "cliente",
       "areaId": null,
-      "x": 0,
-      "y": 430,
+      "x": -744.1973910136846,
+      "y": -179.18806811647505,
       "width": 260,
       "fields": [
         {
@@ -611,8 +611,8 @@
       "id": 8,
       "name": "pedido",
       "areaId": null,
-      "x": 350,
-      "y": 430,
+      "x": 60.223953593544366,
+      "y": 443.1715585365273,
       "width": 260,
       "fields": [
         {
@@ -789,8 +789,8 @@
       "id": 9,
       "name": "diseno",
       "areaId": null,
-      "x": 700,
-      "y": 430,
+      "x": 561.6979444867707,
+      "y": -277.97525959838833,
       "width": 260,
       "fields": [
         {
@@ -927,8 +927,8 @@
       "id": 10,
       "name": "orden_trabajo",
       "areaId": null,
-      "x": 1050,
-      "y": 430,
+      "x": 707.5374682184561,
+      "y": 291.6978188722808,
       "width": 260,
       "fields": [
         {
@@ -1079,8 +1079,8 @@
       "id": 11,
       "name": "material",
       "areaId": null,
-      "x": 1400,
-      "y": 430,
+      "x": 1324.2632557823663,
+      "y": 64.48720937591077,
       "width": 260,
       "fields": [
         {
@@ -1194,6 +1194,18 @@
           "notNull": false,
           "increment": false,
           "comment": ""
+        },
+        {
+          "id": 186,
+          "name": "id_categoria",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a categoria_material.id_categoria"
         }
       ],
       "comment": "",
@@ -1208,8 +1220,8 @@
       "id": 12,
       "name": "tipo_trabajo",
       "areaId": null,
-      "x": 1750,
-      "y": 430,
+      "x": 2158.3204500786696,
+      "y": -34.30017052773678,
       "width": 260,
       "fields": [
         {
@@ -1325,8 +1337,8 @@
       "id": 13,
       "name": "detalle_pedido",
       "areaId": null,
-      "x": 2100,
-      "y": 430,
+      "x": 3295.325626161425,
+      "y": 871.250037299681,
       "width": 260,
       "fields": [
         {
@@ -1518,8 +1530,8 @@
       "id": 14,
       "name": "archivo_adjunto",
       "areaId": null,
-      "x": 2450,
-      "y": 430,
+      "x": 4238.049403125353,
+      "y": 716.4829369469669,
       "width": 260,
       "fields": [
         {
@@ -1658,8 +1670,8 @@
       "id": 15,
       "name": "movimiento_inventario",
       "areaId": null,
-      "x": 2800,
-      "y": 430,
+      "x": 3504.6827154041034,
+      "y": 57.90124168591274,
       "width": 260,
       "fields": [
         {
@@ -1773,8 +1785,8 @@
       "id": 16,
       "name": "proveedor",
       "areaId": null,
-      "x": 3150,
-      "y": 430,
+      "x": 3502.341106473072,
+      "y": -485.4285312899672,
       "width": 260,
       "fields": [
         {
@@ -1903,8 +1915,8 @@
       "id": 17,
       "name": "proforma",
       "areaId": null,
-      "x": 3500,
-      "y": 430,
+      "x": 3908.3209525366287,
+      "y": -225.2886486088102,
       "width": 260,
       "fields": [
         {
@@ -2031,8 +2043,8 @@
       "id": 18,
       "name": "pago",
       "areaId": null,
-      "x": 0,
-      "y": 900,
+      "x": -773.8334919317384,
+      "y": 435.69989227950794,
       "width": 260,
       "fields": [
         {
@@ -2123,8 +2135,8 @@
       "id": 19,
       "name": "recibo_interno",
       "areaId": null,
-      "x": 350,
-      "y": 900,
+      "x": -782.7605660948088,
+      "y": 1673.8334919317385,
       "width": 260,
       "fields": [
         {
@@ -2202,8 +2214,8 @@
       "id": 20,
       "name": "notificacion_interna",
       "areaId": null,
-      "x": 700,
-      "y": 900,
+      "x": 420.10277951405214,
+      "y": 2427.9094576369516,
       "width": 260,
       "fields": [
         {
@@ -2304,8 +2316,8 @@
       "id": 21,
       "name": "envio_comunicacion",
       "areaId": null,
-      "x": 1050,
-      "y": 900,
+      "x": 970.9701463228776,
+      "y": 2200.698848140582,
       "width": 260,
       "fields": [
         {
@@ -2319,6 +2331,55 @@
           "notNull": true,
           "increment": true,
           "comment": ""
+        },
+        {
+          "id": 240,
+          "name": "id_usuario_remitente",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a usuario.id_usuario"
+        },
+        {
+          "id": 241,
+          "name": "id_usuario_destinatario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "FK opcional a usuario.id_usuario para mensaje directo"
+        },
+        {
+          "id": 242,
+          "name": "id_rol_destino",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "FK opcional a rol.id_rol para enviar a un area o rol"
+        },
+        {
+          "id": 243,
+          "name": "tipo_alcance",
+          "type": "VARCHAR",
+          "default": "GENERAL",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "DIRECTO, AREA o GENERAL",
+          "size": "30"
         },
         {
           "id": 160,
@@ -2360,6 +2421,18 @@
           "size": "200"
         },
         {
+          "id": 244,
+          "name": "mensaje",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Contenido del mensaje"
+        },
+        {
           "id": 163,
           "name": "fecha_envio",
           "type": "DATETIME",
@@ -2385,6 +2458,30 @@
           "size": "30"
         },
         {
+          "id": 245,
+          "name": "leido",
+          "type": "TINYINT",
+          "default": "0",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Booleano: 0 = no, 1 = si"
+        },
+        {
+          "id": 246,
+          "name": "fecha_lectura",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
           "id": 165,
           "name": "id_pedido",
           "type": "INT",
@@ -2394,10 +2491,34 @@
           "unique": false,
           "notNull": false,
           "increment": false,
+          "comment": "FK opcional a pedido.id_pedido"
+        },
+        {
+          "id": 247,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 248,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
           "comment": ""
         }
       ],
-      "comment": "",
+      "comment": "Mensajeria interna entre roles/areas y usuarios con soporte para historial y tiempo real via WebSockets/SignalR.",
       "locked": false,
       "hidden": false,
       "collapsed": false,
@@ -2409,8 +2530,8 @@
       "id": 22,
       "name": "alerta",
       "areaId": null,
-      "x": 1400,
-      "y": 900,
+      "x": 1465.8581695261053,
+      "y": 844.0205307799124,
       "width": 260,
       "fields": [
         {
@@ -2501,8 +2622,8 @@
       "id": 23,
       "name": "proveedor_material",
       "areaId": null,
-      "x": 1750,
-      "y": 900,
+      "x": 2056.240588787982,
+      "y": 781.4553450988062,
       "width": 260,
       "fields": [
         {
@@ -2598,6 +2719,871 @@
       "indices": [],
       "uniqueConstraints": [],
       "color": "#dceaf7"
+    },
+    {
+      "id": 24,
+      "name": "categoria_material",
+      "areaId": null,
+      "x": -726.5201029213166,
+      "y": 1107.5375938329457,
+      "width": 280,
+      "fields": [
+        {
+          "id": 179,
+          "name": "id_categoria",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 180,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 181,
+          "name": "descripcion",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 182,
+          "name": "estado",
+          "type": "TINYINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 183,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 184,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 185,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Clasifica los materiales del taller: acrilicos, vinilos, aluminio, madera, iluminacion, herramientas, etc.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#e7f3ec"
+    },
+    {
+      "id": 25,
+      "name": "compra",
+      "areaId": null,
+      "x": -57.10795559680753,
+      "y": 1716.7254107204417,
+      "width": 280,
+      "fields": [
+        {
+          "id": 187,
+          "name": "id_compra",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 188,
+          "name": "numero",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 189,
+          "name": "fecha_compra",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 190,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 191,
+          "name": "total",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 192,
+          "name": "id_proveedor",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a proveedor.id_proveedor"
+        },
+        {
+          "id": 193,
+          "name": "id_usuario_registra",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a usuario.id_usuario"
+        },
+        {
+          "id": 194,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 195,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 196,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Cabecera de las compras realizadas a proveedores.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#e7f3ec"
+    },
+    {
+      "id": 26,
+      "name": "detalle_compra",
+      "areaId": null,
+      "x": 800,
+      "y": 1450,
+      "width": 280,
+      "fields": [
+        {
+          "id": 197,
+          "name": "id_detalle_compra",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 198,
+          "name": "id_compra",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a compra.id_compra"
+        },
+        {
+          "id": 199,
+          "name": "id_material",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a material.id_material"
+        },
+        {
+          "id": 200,
+          "name": "cantidad",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 201,
+          "name": "precio_unitario",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 202,
+          "name": "subtotal",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,2"
+        },
+        {
+          "id": 203,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 204,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Lineas de materiales incluidas en cada compra.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#e7f3ec"
+    },
+    {
+      "id": 27,
+      "name": "almacen",
+      "areaId": null,
+      "x": 1150,
+      "y": 1450,
+      "width": 280,
+      "fields": [
+        {
+          "id": 205,
+          "name": "id_almacen",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 206,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 207,
+          "name": "ubicacion",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "200"
+        },
+        {
+          "id": 208,
+          "name": "responsable",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "120"
+        },
+        {
+          "id": 209,
+          "name": "estado",
+          "type": "TINYINT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 210,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 211,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 212,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Depositos fisicos donde el taller guarda materiales.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#e7f3ec"
+    },
+    {
+      "id": 28,
+      "name": "stock_almacen",
+      "areaId": null,
+      "x": 1500,
+      "y": 1450,
+      "width": 280,
+      "fields": [
+        {
+          "id": 213,
+          "name": "id_stock",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 214,
+          "name": "id_almacen",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a almacen.id_almacen"
+        },
+        {
+          "id": 215,
+          "name": "id_material",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a material.id_material"
+        },
+        {
+          "id": 216,
+          "name": "cantidad",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 217,
+          "name": "stock_minimo",
+          "type": "DECIMAL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "12,3"
+        },
+        {
+          "id": 218,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 219,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Existencias de cada material por almacen. Debe existir una sola fila por combinacion almacen-material.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "name": "uq_stock_almacen_material",
+          "fields": [
+            "id_almacen",
+            "id_material"
+          ]
+        }
+      ],
+      "color": "#e7f3ec"
+    },
+    {
+      "id": 29,
+      "name": "historial_estado_pedido",
+      "areaId": null,
+      "x": 1850,
+      "y": 1450,
+      "width": 280,
+      "fields": [
+        {
+          "id": 220,
+          "name": "id_historial",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 221,
+          "name": "id_pedido",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a pedido.id_pedido"
+        },
+        {
+          "id": 222,
+          "name": "id_usuario",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK a usuario.id_usuario"
+        },
+        {
+          "id": 223,
+          "name": "estado_anterior",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 224,
+          "name": "estado_nuevo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 225,
+          "name": "fecha_cambio",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 226,
+          "name": "observacion",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 227,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 228,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Auditoria de cambios de estado de cada pedido, con usuario, fecha y observacion.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#e7f3ec"
+    },
+    {
+      "id": 30,
+      "name": "equipo_taller",
+      "areaId": null,
+      "x": 2200,
+      "y": 1450,
+      "width": 280,
+      "fields": [
+        {
+          "id": 229,
+          "name": "id_equipo",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": true,
+          "comment": ""
+        },
+        {
+          "id": 230,
+          "name": "codigo",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 231,
+          "name": "nombre",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 232,
+          "name": "marca",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "",
+          "size": "100"
+        },
+        {
+          "id": 233,
+          "name": "fecha_adquisicion",
+          "type": "DATE",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 234,
+          "name": "estado",
+          "type": "VARCHAR",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "",
+          "size": "30"
+        },
+        {
+          "id": 235,
+          "name": "descripcion",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 236,
+          "name": "id_usuario_responsable",
+          "type": "INT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "FK opcional a personal_taller.id_usuario"
+        },
+        {
+          "id": 237,
+          "name": "created_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 238,
+          "name": "updated_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": 239,
+          "name": "deleted_at",
+          "type": "DATETIME",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Maquinas y herramientas del taller. El responsable es un trabajador del taller; la asignacion es opcional.",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false,
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#e7f3ec"
     }
   ],
   "relationships": [
@@ -2610,13 +3596,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 1,
-      "fields": [
-        {
-          "startFieldId": 1,
-          "endFieldId": 14
-        }
-      ]
+      "id": 1
     },
     {
       "startTableId": 2,
@@ -2627,13 +3607,7 @@
       "cardinality": "one_to_one",
       "updateConstraint": "Cascade",
       "deleteConstraint": "Cascade",
-      "id": 2,
-      "fields": [
-        {
-          "startFieldId": 6,
-          "endFieldId": 18
-        }
-      ]
+      "id": 2
     },
     {
       "startTableId": 2,
@@ -2644,13 +3618,7 @@
       "cardinality": "one_to_one",
       "updateConstraint": "Cascade",
       "deleteConstraint": "Cascade",
-      "id": 3,
-      "fields": [
-        {
-          "startFieldId": 6,
-          "endFieldId": 20
-        }
-      ]
+      "id": 3
     },
     {
       "startTableId": 2,
@@ -2661,13 +3629,7 @@
       "cardinality": "one_to_one",
       "updateConstraint": "Cascade",
       "deleteConstraint": "Cascade",
-      "id": 4,
-      "fields": [
-        {
-          "startFieldId": 6,
-          "endFieldId": 23
-        }
-      ]
+      "id": 4
     },
     {
       "startTableId": 2,
@@ -2678,13 +3640,7 @@
       "cardinality": "one_to_one",
       "updateConstraint": "Cascade",
       "deleteConstraint": "Cascade",
-      "id": 5,
-      "fields": [
-        {
-          "startFieldId": 6,
-          "endFieldId": 26
-        }
-      ]
+      "id": 5
     },
     {
       "startTableId": 7,
@@ -2695,13 +3651,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 6,
-      "fields": [
-        {
-          "startFieldId": 29,
-          "endFieldId": 49
-        }
-      ]
+      "id": 6
     },
     {
       "startTableId": 4,
@@ -2712,13 +3662,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 7,
-      "fields": [
-        {
-          "startFieldId": 20,
-          "endFieldId": 50
-        }
-      ]
+      "id": 7
     },
     {
       "startTableId": 8,
@@ -2729,13 +3673,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 8,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 101
-        }
-      ]
+      "id": 8
     },
     {
       "startTableId": 12,
@@ -2746,13 +3684,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 9,
-      "fields": [
-        {
-          "startFieldId": 83,
-          "endFieldId": 102
-        }
-      ]
+      "id": 9
     },
     {
       "startTableId": 8,
@@ -2763,13 +3695,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 10,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 138
-        }
-      ]
+      "id": 10
     },
     {
       "startTableId": 8,
@@ -2780,13 +3706,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 11,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 146
-        }
-      ]
+      "id": 11
     },
     {
       "startTableId": 18,
@@ -2797,13 +3717,7 @@
       "cardinality": "one_to_one",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 12,
-      "fields": [
-        {
-          "startFieldId": 141,
-          "endFieldId": 151
-        }
-      ]
+      "id": 12
     },
     {
       "startTableId": 8,
@@ -2814,13 +3728,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 13,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 111
-        }
-      ]
+      "id": 13
     },
     {
       "startTableId": 8,
@@ -2831,13 +3739,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 14,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 59
-        }
-      ]
+      "id": 14
     },
     {
       "startTableId": 5,
@@ -2848,13 +3750,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 15,
-      "fields": [
-        {
-          "startFieldId": 23,
-          "endFieldId": 60
-        }
-      ]
+      "id": 15
     },
     {
       "startTableId": 9,
@@ -2865,13 +3761,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 16,
-      "fields": [
-        {
-          "startFieldId": 53,
-          "endFieldId": 112
-        }
-      ]
+      "id": 16
     },
     {
       "startTableId": 8,
@@ -2882,13 +3772,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 17,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 69
-        }
-      ]
+      "id": 17
     },
     {
       "startTableId": 3,
@@ -2899,13 +3783,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 18,
-      "fields": [
-        {
-          "startFieldId": 18,
-          "endFieldId": 70
-        }
-      ]
+      "id": 18
     },
     {
       "startTableId": 6,
@@ -2916,13 +3794,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 19,
-      "fields": [
-        {
-          "startFieldId": 26,
-          "endFieldId": 71
-        }
-      ]
+      "id": 19
     },
     {
       "startTableId": 10,
@@ -2933,13 +3805,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 20,
-      "fields": [
-        {
-          "startFieldId": 63,
-          "endFieldId": 120
-        }
-      ]
+      "id": 20
     },
     {
       "startTableId": 11,
@@ -2950,13 +3816,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 21,
-      "fields": [
-        {
-          "startFieldId": 74,
-          "endFieldId": 121
-        }
-      ]
+      "id": 21
     },
     {
       "startTableId": 6,
@@ -2967,13 +3827,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 22,
-      "fields": [
-        {
-          "startFieldId": 26,
-          "endFieldId": 122
-        }
-      ]
+      "id": 22
     },
     {
       "startTableId": 16,
@@ -2984,13 +3838,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 23,
-      "fields": [
-        {
-          "startFieldId": 123,
-          "endFieldId": 173
-        }
-      ]
+      "id": 23
     },
     {
       "startTableId": 11,
@@ -3001,13 +3849,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 24,
-      "fields": [
-        {
-          "startFieldId": 74,
-          "endFieldId": 174
-        }
-      ]
+      "id": 24
     },
     {
       "startTableId": 8,
@@ -3018,13 +3860,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 25,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 171
-        }
-      ]
+      "id": 25
     },
     {
       "startTableId": 8,
@@ -3035,13 +3871,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 26,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 157
-        }
-      ]
+      "id": 26
     },
     {
       "startTableId": 2,
@@ -3052,13 +3882,7 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 27,
-      "fields": [
-        {
-          "startFieldId": 6,
-          "endFieldId": 158
-        }
-      ]
+      "id": 27
     },
     {
       "startTableId": 8,
@@ -3069,21 +3893,156 @@
       "cardinality": "one_to_many",
       "updateConstraint": "No action",
       "deleteConstraint": "No action",
-      "id": 28,
-      "fields": [
-        {
-          "startFieldId": 40,
-          "endFieldId": 165
-        }
-      ]
+      "id": 28
+    },
+    {
+      "startTableId": 24,
+      "startFieldId": 179,
+      "endTableId": 11,
+      "endFieldId": 186,
+      "name": "clasifica_materiales",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 29
+    },
+    {
+      "startTableId": 16,
+      "startFieldId": 123,
+      "endTableId": 25,
+      "endFieldId": 192,
+      "name": "recibe_compras_proveedor",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 30
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 25,
+      "endFieldId": 193,
+      "name": "registra_compra",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 31
+    },
+    {
+      "startTableId": 25,
+      "startFieldId": 187,
+      "endTableId": 26,
+      "endFieldId": 198,
+      "name": "contiene_detalles_compra",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 32
+    },
+    {
+      "startTableId": 11,
+      "startFieldId": 74,
+      "endTableId": 26,
+      "endFieldId": 199,
+      "name": "material_comprado",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 33
+    },
+    {
+      "startTableId": 27,
+      "startFieldId": 205,
+      "endTableId": 28,
+      "endFieldId": 214,
+      "name": "contiene_stock",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 34
+    },
+    {
+      "startTableId": 11,
+      "startFieldId": 74,
+      "endTableId": 28,
+      "endFieldId": 215,
+      "name": "tiene_stock_por_almacen",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 35
+    },
+    {
+      "startTableId": 8,
+      "startFieldId": 40,
+      "endTableId": 29,
+      "endFieldId": 221,
+      "name": "registra_historial_estado",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 36
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 29,
+      "endFieldId": 222,
+      "name": "realiza_cambio_estado",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 37
+    },
+    {
+      "startTableId": 6,
+      "startFieldId": 26,
+      "endTableId": 30,
+      "endFieldId": 236,
+      "name": "responsable_equipo",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 38
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 21,
+      "endFieldId": 240,
+      "name": "envia_comunicacion",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 39
+    },
+    {
+      "startTableId": 2,
+      "startFieldId": 6,
+      "endTableId": 21,
+      "endFieldId": 241,
+      "name": "recibe_comunicacion_directa",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 40
+    },
+    {
+      "startTableId": 1,
+      "startFieldId": 1,
+      "endTableId": 21,
+      "endFieldId": 242,
+      "name": "recibe_comunicacion_area",
+      "cardinality": "one_to_many",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action",
+      "id": 41
     }
   ],
   "notes": [],
   "subjectAreas": [],
-  "types": [],
-  "enums": [],
   "views": [],
-  "title": "Taller de letreros - Modelo MySQL",
   "database": "mysql",
-  "sqlHeader": "-- Modelo generado a partir de VIZA DESING (1).drawio"
+  "sqlHeader": "-- Modelo generado a partir de VIZA DESING (1).drawio",
+  "title": "Sistema de gestion de taller de letreros - 30 tablas"
 }
