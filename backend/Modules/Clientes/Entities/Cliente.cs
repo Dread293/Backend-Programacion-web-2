@@ -1,13 +1,15 @@
-﻿namespace backend.Models;
+namespace backend.Modules;
 
-public class Proveedor
+public class Cliente
 {
-    public int ProveedorId { get; set; }
+    public int ClienteId { get; set; }
     public string Nombre { get; set; }
-    //public string TipoInsumo { get; set; }
+    public string Empresa { get; set; }
+    public string NitCi { get; set; }
     public string Telefono { get; set; }
     public string Correo { get; set; }
-    //public string Estado { get; set; }
+    public string Direccion { get; set; }
+    public DateTimeOffset FechaRegistro { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     public DateTimeOffset DeletedAt { get; set; }

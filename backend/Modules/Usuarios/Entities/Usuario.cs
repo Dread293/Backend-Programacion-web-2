@@ -1,5 +1,5 @@
-﻿
-namespace backend.Models;
+
+namespace backend.Modules;
 
 public class Usuario
 {
