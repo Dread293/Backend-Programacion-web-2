@@ -1,5 +1,29 @@
 # Backend-Programacion-web-2
 
+Backend de un sistema de gestión para un taller de letreros (Viza Design), desarrollado con ASP.NET Core y arquitectura modular.
+## Tecnologías usadas
+
+| Tecnología | Descripción |
+| --- | --- |
+| **C#** | Lenguaje de programación principal |
+| **ASP.NET Core 10** (.NET 10) | Framework para construir APIs  (Web API) |
+| **PostgreSQL** | Base de datos relacional |
+| **Entity Framework Core** | ORM para el acceso a datos |
+| **Npgsql** | Proveedor de PostgreSQL para EF Core |
+| **OAuth 2.0** | Protocolo de autenticación con proveedores externos |
+| **AspNet.Security.OAuth.GitHub** | Login con GitHub |
+| **AspNet.Security.OAuth.Discord** | Login con Discord |
+| **Microsoft.AspNetCore.Authentication.Google** | Login con Google |
+| **DotNetEnv** | Carga de variables de entorno desde el archivo `.env` |
+| **Scalar.AspNetCore** | Documentación interactiva de la API (OpenAPI) |
+| **Microsoft.AspNetCore.OpenApi** | Generación del documento OpenAPI |
+
+## Arquitectura
+
+El proyecto sigue una arquitectura **modular**, separando cada área del sistema en su propio módulo:
+
+
+
 ## 👥 Integrantes y División de Módulos — Grupo 4
 
 ### Módulos Asignados
