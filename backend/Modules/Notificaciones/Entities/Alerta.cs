@@ -1,7 +1,9 @@
 
+
+
 using System.ComponentModel.DataAnnotations;
 
-namespace backend.Modules.Notificaciones.Entities;
+namespace backend.Modules;
 
 //Clase hecha por: Yeltsin Pool Sardina Bautista
 

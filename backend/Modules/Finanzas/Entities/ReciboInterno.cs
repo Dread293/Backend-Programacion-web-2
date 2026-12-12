@@ -1,7 +1,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
-namespace backend.Modules.Finanzas.Entities;
+namespace backend.Modules;
 
 //Clase hecha por: Yeltsin Pool Sardina Bautista
 public class ReciboInterno

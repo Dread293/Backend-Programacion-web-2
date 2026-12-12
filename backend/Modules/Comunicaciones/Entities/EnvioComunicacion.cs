@@ -1,14 +1,14 @@
 
-using System.ComponentModel.DataAnnotations;
-using backend.Modules.Finanzas.Entities;
-using backend.Modules.Notificaciones.Entities;
 
-namespace backend.Modules.Comunicaciones.Entities;
+
+
+
+namespace backend.Modules;
 
 //Clase hecha por: Yeltsin Pool Sardina Bautista
 public class EnvioComunicacion
 {
-    [Key]
+
     public int IdEnvio { get; set; }
 
     // Claves foráneas
