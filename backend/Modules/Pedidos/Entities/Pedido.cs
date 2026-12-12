@@ -1,3 +1,4 @@
+using backend.Modules.Finanzas.Entities;
 using Backend.Modules;
 
 namespace backend.Modules;
