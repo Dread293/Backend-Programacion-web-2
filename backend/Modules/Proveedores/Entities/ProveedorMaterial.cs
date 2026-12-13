@@ -12,5 +12,5 @@ public class ProveedorMaterial
     public int ProveedorId { get; set; }
     public Proveedor Proveedor { get; set; }
     public int MaterialId { get; set; }
-    //public Material Material { get; set; }
+    public Material Material { get; set; }
 }

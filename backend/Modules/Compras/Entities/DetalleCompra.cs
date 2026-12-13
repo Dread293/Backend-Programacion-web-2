@@ -13,7 +13,7 @@ public class DetalleCompra
     public int CompraId { get; set; }
     public Compra Compra { get; set; }
     public int MaterialId { get; set; }
-    //public Material Material { get; set; }
+    public Material Material { get; set; }
 
     public DetalleCompra(int cantidad, decimal precioUnitario, decimal subtotal, int materialId)
     {

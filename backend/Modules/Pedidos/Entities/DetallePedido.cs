@@ -21,5 +21,5 @@ public class DetallePedido
     public DateTime? UpdatedAt { get; set; }
     public Pedido? Pedido { get; set; }
 
-    // public TipoTrabajo? TipoTrabajo { get; set; }
+    public TipoTrabajo? TipoTrabajo { get; set; }
 }
