@@ -69,344 +69,298 @@ public class ApplicationDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // Primero se aplican las configuraciones individuales existentes.
-        modelBuilder.ApplyConfigurationsFromAssembly(
-            typeof(ApplicationDbContext).Assembly
-        );
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
-        // =========================================
-        // RELACIONES 1:N - USUARIOS
-        // =========================================
+        // ===== CLAVES PRIMARIAS =====
+        modelBuilder.Entity<Rol>().HasKey(x => x.RolId);
+        modelBuilder.Entity<Usuario>().HasKey(x => x.UsuarioId);
+        modelBuilder.Entity<Administrador>().HasKey(x => x.UsuarioId);
+        modelBuilder.Entity<Secretaria>().HasKey(x => x.UsuarioId);
+        modelBuilder.Entity<Disenador>().HasKey(x => x.UsuarioId);
+        modelBuilder.Entity<PersonalTaller>().HasKey(x => x.UsuarioId);
+        modelBuilder.Entity<Cliente>().HasKey(x => x.IdCliente);
+        modelBuilder.Entity<Pedido>().HasKey(x => x.IdPedido);
+        modelBuilder.Entity<DetallePedido>().HasKey(x => x.IdDetalle);
+        modelBuilder.Entity<Proforma>().HasKey(x => x.IdProforma);
+        modelBuilder.Entity<HistorialEstadoPedido>().HasKey(x => x.IdHistorial);
+        modelBuilder.Entity<Diseno>().HasKey(x => x.IdDiseno);
+        modelBuilder.Entity<ArchivoAdjunto>().HasKey(x => x.IdArchivo);
+        modelBuilder.Entity<OrdenTrabajo>().HasKey(x => x.IdTarea);
+        modelBuilder.Entity<TipoTrabajo>().HasKey(x => x.IdTipoTrabajo);
+        modelBuilder.Entity<EquipoTaller>().HasKey(x => x.IdEquipo);
+        modelBuilder.Entity<Material>().HasKey(x => x.IdMaterial);
+        modelBuilder.Entity<CategoriaMaterial>().HasKey(x => x.IdCategoria);
+        modelBuilder.Entity<MovimientoInventario>().HasKey(x => x.IdMovimiento);
+        modelBuilder.Entity<Almacen>().HasKey(x => x.IdAlmacen);
+        modelBuilder.Entity<StockAlmacen>().HasKey(x => x.IdStock);
+        modelBuilder.Entity<Proveedor>().HasKey(x => x.ProveedorId);
+        modelBuilder.Entity<ProveedorMaterial>().HasKey(x => x.ProveedorMaterialId);
+        modelBuilder.Entity<Compra>().HasKey(x => x.CompraId);
+        modelBuilder.Entity<DetalleCompra>().HasKey(x => x.DetalleCompraId);
+        modelBuilder.Entity<Pago>().HasKey(x => x.IdPago);
+        modelBuilder.Entity<ReciboInterno>().HasKey(x => x.IdRecibo);
+        modelBuilder.Entity<EnvioComunicacion>().HasKey(x => x.IdEnvio);
+        modelBuilder.Entity<NotificacionInterna>().HasKey(x => x.IdNotificacion);
+        modelBuilder.Entity<Alerta>().HasKey(x => x.IdAlerta);
 
-        // Un rol puede tener muchos usuarios.
-        modelBuilder.Entity<Rol>()
-            .HasMany<Usuario>()
-            .WithOne()
-            .HasForeignKey("IdRol")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // =========================================
-        // RELACIONES 1:N - CLIENTES Y PEDIDOS
-        // =========================================
-
-        // Un cliente puede realizar muchos pedidos.
-        modelBuilder.Entity<Cliente>()
-            .HasMany<Pedido>()
-            .WithOne()
-            .HasForeignKey("IdCliente")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Una secretaria puede registrar muchos pedidos.
-        modelBuilder.Entity<Secretaria>()
-            .HasMany<Pedido>()
-            .WithOne()
-            .HasForeignKey("IdSecretaria")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un pedido puede tener muchos detalles.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<DetallePedido>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un tipo de trabajo puede aparecer en muchos detalles.
-        modelBuilder.Entity<TipoTrabajo>()
-            .HasMany<DetallePedido>()
-            .WithOne()
-            .HasForeignKey("IdTipoTrabajo")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un pedido puede generar muchas proformas.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<Proforma>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un pedido puede recibir muchos pagos.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<Pago>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un pedido puede tener muchos archivos adjuntos.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<ArchivoAdjunto>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un pedido puede requerir muchos diseños.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<Diseno>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un diseñador puede elaborar muchos diseños.
-        modelBuilder.Entity<Disenador>()
-            .HasMany<Diseno>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioDisenador")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un diseño puede incluir muchos archivos adjuntos.
-        modelBuilder.Entity<Diseno>()
-            .HasMany<ArchivoAdjunto>()
-            .WithOne()
-            .HasForeignKey("IdDiseno")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // =========================================
-        // RELACIONES 1:N - PRODUCCIÓN
-        // =========================================
-
-        // Un pedido puede originar muchas órdenes de trabajo.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<OrdenTrabajo>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un administrador puede asignar muchas órdenes.
-        modelBuilder.Entity<Administrador>()
-            .HasMany<OrdenTrabajo>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioAsigna")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un trabajador puede ejecutar muchas órdenes.
-        modelBuilder.Entity<PersonalTaller>()
-            .HasMany<OrdenTrabajo>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioEjecuta")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // =========================================
-        // RELACIONES 1:N - INVENTARIO
-        // =========================================
-
-        // Una orden de trabajo puede generar muchos movimientos.
-        modelBuilder.Entity<OrdenTrabajo>()
-            .HasMany<MovimientoInventario>()
-            .WithOne()
-            .HasForeignKey("IdTarea")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un material puede tener muchos movimientos.
-        modelBuilder.Entity<Material>()
-            .HasMany<MovimientoInventario>()
-            .WithOne()
-            .HasForeignKey("IdMaterial")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un trabajador puede registrar muchos movimientos.
-        modelBuilder.Entity<PersonalTaller>()
-            .HasMany<MovimientoInventario>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioTaller")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Una categoría puede clasificar muchos materiales.
-        modelBuilder.Entity<CategoriaMaterial>()
-            .HasMany<Material>()
-            .WithOne()
-            .HasForeignKey("IdCategoria")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un almacén puede contener muchos registros de stock.
-        modelBuilder.Entity<Almacen>()
-            .HasMany<StockAlmacen>()
-            .WithOne()
-            .HasForeignKey("IdAlmacen")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un material puede tener stock en muchos almacenes.
-        modelBuilder.Entity<Material>()
-            .HasMany<StockAlmacen>()
-            .WithOne()
-            .HasForeignKey("IdMaterial")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Evita repetir un mismo material en un mismo almacén.
-        modelBuilder.Entity<StockAlmacen>()
-            .HasIndex("IdAlmacen", "IdMaterial")
-            .IsUnique();
-
-        // =========================================
-        // RELACIONES 1:N - PROVEEDORES Y COMPRAS
-        // =========================================
-
-        // Un proveedor puede suministrar muchos registros proveedor-material.
-        modelBuilder.Entity<Proveedor>()
-            .HasMany<ProveedorMaterial>()
-            .WithOne()
-            .HasForeignKey("IdProveedor")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un material puede estar asociado a muchos proveedores.
-        modelBuilder.Entity<Material>()
-            .HasMany<ProveedorMaterial>()
-            .WithOne()
-            .HasForeignKey("IdMaterial")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un proveedor puede recibir muchas compras.
-        modelBuilder.Entity<Proveedor>()
-            .HasMany<Compra>()
-            .WithOne()
-            .HasForeignKey("IdProveedor")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un usuario puede registrar muchas compras.
+        // ===== RELACIONES 1:N =====
         modelBuilder.Entity<Usuario>()
-            .HasMany<Compra>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioRegistra")
+            .HasOne(x => x.Rol)
+            .WithMany(p => p.Usuarios)
+            .HasForeignKey(x => x.RolId)
             .OnDelete(DeleteBehavior.NoAction);
 
-        // Una compra puede contener muchos detalles.
-        modelBuilder.Entity<Compra>()
-            .HasMany<DetalleCompra>()
-            .WithOne()
-            .HasForeignKey("IdCompra")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un material puede aparecer en muchos detalles de compra.
-        modelBuilder.Entity<Material>()
-            .HasMany<DetalleCompra>()
-            .WithOne()
-            .HasForeignKey("IdMaterial")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // =========================================
-        // RELACIONES 1:N - FINANZAS Y NOTIFICACIONES
-        // =========================================
-
-        // Un pedido puede generar muchas alertas.
         modelBuilder.Entity<Pedido>()
-            .HasMany<Alerta>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
+            .HasOne(x => x.Cliente)
+            .WithMany(p => p.Pedido)
+            .HasForeignKey(x => x.IdCliente)
             .OnDelete(DeleteBehavior.NoAction);
 
-        // Un pedido puede originar muchas notificaciones.
         modelBuilder.Entity<Pedido>()
-            .HasMany<NotificacionInterna>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
+            .HasOne(x => x.Secretaria)
+            .WithMany(p => p.Pedidos)
+            .HasForeignKey(x => x.IdSecretaria)
             .OnDelete(DeleteBehavior.NoAction);
 
-        // Un usuario puede recibir muchas notificaciones.
-        modelBuilder.Entity<Usuario>()
-            .HasMany<NotificacionInterna>()
-            .WithOne()
-            .HasForeignKey("IdUsuario")
+        modelBuilder.Entity<DetallePedido>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Detalles)
+            .HasForeignKey(x => x.IdPedido)
             .OnDelete(DeleteBehavior.NoAction);
 
-        // Un pedido puede tener muchos envíos de comunicación.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<EnvioComunicacion>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
+        modelBuilder.Entity<DetallePedido>()
+            .HasOne(x => x.TipoTrabajo)
+            .WithMany(p => p.Detalles)
+            .HasForeignKey(x => x.IdTipoTrabajo)
             .OnDelete(DeleteBehavior.NoAction);
 
-        // Un pedido puede tener muchos cambios de estado.
-        modelBuilder.Entity<Pedido>()
-            .HasMany<HistorialEstadoPedido>()
-            .WithOne()
-            .HasForeignKey("IdPedido")
+        modelBuilder.Entity<Proforma>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Proformas)
+            .HasForeignKey(x => x.IdPedido)
             .OnDelete(DeleteBehavior.NoAction);
 
-        // Un usuario puede realizar muchos cambios de estado.
-        modelBuilder.Entity<Usuario>()
-            .HasMany<HistorialEstadoPedido>()
-            .WithOne()
-            .HasForeignKey("IdUsuario")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // =========================================
-        // RELACIONES 1:N - EQUIPOS
-        // =========================================
-
-        // Un trabajador puede ser responsable de muchos equipos.
-        modelBuilder.Entity<PersonalTaller>()
-            .HasMany<EquipoTaller>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioResponsable")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // =========================================
-        // RELACIONES 1:N - COMUNICACIONES
-        // =========================================
-
-        // Un usuario puede enviar muchas comunicaciones.
-        modelBuilder.Entity<Usuario>()
-            .HasMany<EnvioComunicacion>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioRemitente")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un usuario puede recibir muchas comunicaciones directas.
-        modelBuilder.Entity<Usuario>()
-            .HasMany<EnvioComunicacion>()
-            .WithOne()
-            .HasForeignKey("IdUsuarioDestinatario")
-            .OnDelete(DeleteBehavior.NoAction);
-
-        // Un rol puede ser destinatario de muchas comunicaciones.
-        modelBuilder.Entity<Rol>()
-            .HasMany<EnvioComunicacion>()
-            .WithOne()
-            .HasForeignKey("IdRolDestino")
-            .OnDelete(DeleteBehavior.NoAction);
-
-
-        // =========================================
-        // RELACIONES 1:1 - ESPECIALIZACIÓN DE USUARIOS
-        // =========================================
-
-        // Un usuario puede tener un registro de administrador.
-        modelBuilder.Entity<Usuario>()
-            .HasOne<Administrador>()
-            .WithOne()
-            .HasForeignKey<Administrador>("IdUsuario")
-            .OnDelete(DeleteBehavior.Cascade);
-
-        // Un usuario puede tener un registro de secretaria.
-        modelBuilder.Entity<Usuario>()
-            .HasOne<Secretaria>()
-            .WithOne()
-            .HasForeignKey<Secretaria>("IdUsuario")
-            .OnDelete(DeleteBehavior.Cascade);
-
-        // Un usuario puede tener un registro de diseñador.
-        modelBuilder.Entity<Usuario>()
-            .HasOne<Disenador>()
-            .WithOne()
-            .HasForeignKey<Disenador>("IdUsuario")
-            .OnDelete(DeleteBehavior.Cascade);
-
-        // Un usuario puede tener un registro de personal de taller.
-        modelBuilder.Entity<Usuario>()
-            .HasOne<PersonalTaller>()
-            .WithOne()
-            .HasForeignKey<PersonalTaller>("IdUsuario")
-            .OnDelete(DeleteBehavior.Cascade);
-
-
-        // =========================================
-        // RELACIÓN 1:1 - RECIBO INTERNO Y PAGO
-        // =========================================
-
-        // Un pago puede tener un recibo interno.
         modelBuilder.Entity<Pago>()
-            .HasOne<ReciboInterno>()
-            .WithOne()
-            .HasForeignKey<ReciboInterno>("IdPago")
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Pagos)
+            .HasForeignKey(x => x.IdPedido)
             .OnDelete(DeleteBehavior.NoAction);
-    }
 
+        modelBuilder.Entity<ArchivoAdjunto>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Archivos)
+            .HasForeignKey(x => x.IdPedido)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<ArchivoAdjunto>()
+            .HasOne(x => x.Diseno)
+            .WithMany(p => p.Archivos)
+            .HasForeignKey(x => x.IdDiseno)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Diseno>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Disenos)
+            .HasForeignKey(x => x.IdPedido)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Diseno>()
+            .HasOne(x => x.Disenador)
+            .WithMany(p => p.Disenos)
+            .HasForeignKey(x => x.IdUsuarioDisenador)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<HistorialEstadoPedido>()
+            .HasOne(x => x.Pedidos)
+            .WithMany(p => p.Historial)
+            .HasForeignKey(x => x.IdPedido)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<HistorialEstadoPedido>()
+            .HasOne(x => x.Usuarios)
+            .WithMany(p => p.HistorialEstados)
+            .HasForeignKey(x => x.IdUsuario)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<OrdenTrabajo>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Ordenes)
+            .HasForeignKey(x => x.IdPedido)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<OrdenTrabajo>()
+            .HasOne(x => x.Asignador)
+            .WithMany(p => p.OrdenesTrabajo)
+            .HasForeignKey(x => x.IdUsuarioAsigna)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<OrdenTrabajo>()
+            .HasOne(x => x.Ejecutor)
+            .WithMany(p => p.OrdenesTrabajo)
+            .HasForeignKey(x => x.IdUsuarioEjecuta)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<EquipoTaller>()
+            .HasOne(x => x.Responsable)
+            .WithMany(p => p.Equipos)
+            .HasForeignKey(x => x.IdUsuarioResponsable)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Material>()
+            .HasOne(x => x.Categoria)
+            .WithMany(p => p.Materiales)
+            .HasForeignKey(x => x.IdCategoria)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<MovimientoInventario>()
+            .HasOne(x => x.OrdenTrabajo)
+            .WithMany(p => p.Movimientos)
+            .HasForeignKey(x => x.IdTarea)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<MovimientoInventario>()
+            .HasOne(x => x.Material)
+            .WithMany(p => p.Movimientos)
+            .HasForeignKey(x => x.IdMaterial)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<MovimientoInventario>()
+            .HasOne(x => x.PersonalTaller)
+            .WithMany(p => p.MovimientosInventario)
+            .HasForeignKey(x => x.IdUsuarioTaller)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<StockAlmacen>()
+            .HasOne(x => x.Almacen)
+            .WithMany(p => p.Stocks)
+            .HasForeignKey(x => x.IdAlmacen)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<StockAlmacen>()
+            .HasOne(x => x.Material)
+            .WithMany(p => p.Stocks)
+            .HasForeignKey(x => x.IdMaterial)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<ProveedorMaterial>()
+            .HasOne(x => x.Proveedor)
+            .WithMany(p => p.ProveedorMateriales)
+            .HasForeignKey(x => x.ProveedorId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<ProveedorMaterial>()
+            .HasOne(x => x.Material)
+            .WithMany(p => p.Proveedores)
+            .HasForeignKey(x => x.MaterialId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Compra>()
+            .HasOne(x => x.Proveedor)
+            .WithMany()
+            .HasForeignKey(x => x.ProveedorId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Compra>()
+            .HasOne(x => x.Usuario)
+            .WithMany(p => p.Compras)
+            .HasForeignKey(x => x.UsuarioId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<DetalleCompra>()
+            .HasOne(x => x.Compra)
+            .WithMany(p => p.DetallesCompras)
+            .HasForeignKey(x => x.CompraId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<DetalleCompra>()
+            .HasOne(x => x.Material)
+            .WithMany(p => p.DetallesCompra)
+            .HasForeignKey(x => x.MaterialId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<Alerta>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Alertas)
+            .HasForeignKey(x => x.IdPedido)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<NotificacionInterna>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Notificaciones)
+            .HasForeignKey(x => x.IdPedido)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<NotificacionInterna>()
+            .HasOne(x => x.Usuario)
+            .WithMany(p => p.Notificaciones)
+            .HasForeignKey(x => x.IdUsuario)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<NotificacionInterna>()
+            .HasOne(x => x.EnvioComunicacion)
+            .WithMany(p => p.NotificacionesInternas)
+            .HasForeignKey(x => x.IdEnvio)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<EnvioComunicacion>()
+            .HasOne(x => x.Pedido)
+            .WithMany(p => p.Comunicaciones)
+            .HasForeignKey(x => x.IdPedido)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<EnvioComunicacion>()
+            .HasOne(x => x.Remitente)
+            .WithMany(p => p.EnviosEnviados)
+            .HasForeignKey(x => x.IdUsuarioRemitente)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<EnvioComunicacion>()
+            .HasOne(x => x.UsuarioDestinatario)
+            .WithMany(p => p.EnviosRecibidos)
+            .HasForeignKey(x => x.IdUsuarioDestinatario)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<EnvioComunicacion>()
+            .HasOne(x => x.RolDestino)
+            .WithMany(p => p.Envios)
+            .HasForeignKey(x => x.IdRolDestino)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        // ===== RELACIONES 1:1 =====
+        modelBuilder.Entity<Usuario>()
+            .HasOne(u => u.Administrador)
+            .WithOne(x => x.Usuario)
+            .HasForeignKey<Administrador>(x => x.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Usuario>()
+            .HasOne(u => u.Secretaria)
+            .WithOne(x => x.Usuario)
+            .HasForeignKey<Secretaria>(x => x.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Usuario>()
+            .HasOne(u => u.Disenador)
+            .WithOne(x => x.Usuario)
+            .HasForeignKey<Disenador>(x => x.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Usuario>()
+            .HasOne(u => u.PersonalTaller)
+            .WithOne(x => x.Usuario)
+            .HasForeignKey<PersonalTaller>(x => x.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Pago>()
+            .HasOne(p => p.Recibo)
+            .WithOne(r => r.Pago)
+            .HasForeignKey<ReciboInterno>(r => r.IdPago)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        // ===== ÍNDICES ÚNICOS =====
+        modelBuilder.Entity<StockAlmacen>().HasIndex(x => new { x.IdAlmacen, x.IdMaterial }).IsUnique();
+        modelBuilder.Entity<CategoriaMaterial>().HasIndex(x => x.Nombre).IsUnique();
+        modelBuilder.Entity<Compra>().HasIndex(x => x.Numero).IsUnique();
+        modelBuilder.Entity<EquipoTaller>().HasIndex(x => x.Codigo).IsUnique();
+    }
 }
