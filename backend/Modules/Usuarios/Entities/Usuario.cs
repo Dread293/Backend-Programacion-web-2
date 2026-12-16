@@ -20,9 +20,9 @@ public class Usuario
     public Disenador? Disenador { get; set; }
     public PersonalTaller? PersonalTaller { get; set; }
 
-    // public ICollection<NotificacionInterna>Notificaciones {get; set;}=new List<NotificacionInterna>();
-    // public ICollection<Compra>Compras {get; set;}=new List<Compra>();
-    // public ICollection<HistorialEstadoPedido> HistorialEstados { get; set; } = new List<HistorialEstadoPedido>();
-    // public ICollection<EnvioComunicacion> EnviosEnviados { get; set; } = new List<EnvioComunicacion>();
-    // public ICollection<EnvioComunicacion> EnviosRecibidos { get; set; } = new List<EnvioComunicacion>();
+    public ICollection<NotificacionInterna>Notificaciones {get; set;}=new List<NotificacionInterna>();
+    public ICollection<Compra>Compras {get; set;}=new List<Compra>();
+    public ICollection<HistorialEstadoPedido> HistorialEstados { get; set; } = new List<HistorialEstadoPedido>();
+    public ICollection<EnvioComunicacion> EnviosEnviados { get; set; } = new List<EnvioComunicacion>();
+    public ICollection<EnvioComunicacion> EnviosRecibidos { get; set; } = new List<EnvioComunicacion>();
 }

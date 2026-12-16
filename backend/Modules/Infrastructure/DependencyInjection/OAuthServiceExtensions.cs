@@ -34,6 +34,7 @@ public static class OAuthServiceExtensions
                 o.SignInScheme = EsquemaExterno;
                 o.ClientId = google["ClientId"]!;
                 o.ClientSecret = google["ClientSecret"]!;
+                 
                 o.ClaimActions.MapJsonKey("email_verified", "email_verified");
             });
         }
@@ -46,6 +47,7 @@ public static class OAuthServiceExtensions
                 o.SignInScheme = EsquemaExterno;
                 o.ClientId = github["ClientId"]!;
                 o.ClientSecret = github["ClientSecret"]!;
+                
                 o.Scope.Add("user:email");
 
                 // GitHub puede devolver correos SIN verificar. Pedimos la lista y usamos
@@ -84,6 +86,7 @@ public static class OAuthServiceExtensions
                 o.SignInScheme = EsquemaExterno;
                 o.ClientId = discord["ClientId"]!;
                 o.ClientSecret = discord["ClientSecret"]!;
+                 
                 o.Scope.Add("email");
                 o.ClaimActions.MapJsonKey("email_verified", "verified");
             });
