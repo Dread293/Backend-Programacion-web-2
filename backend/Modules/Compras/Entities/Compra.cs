@@ -1,12 +1,11 @@
-
 namespace backend.Modules;
 
 public class Compra
 {
     public int CompraId { get; set; }
-    public string Numero { get; set; }
+    public string Numero { get; set; } = null!;
     public DateTimeOffset FechaCompra { get; set; }
-    public string Estado { get; set; }//()
+    public string Estado { get; set; } = null!;
     public decimal Total { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset? UpdatedAt { get; set; }
@@ -14,11 +13,11 @@ public class Compra
 
 
     public int ProveedorId { get; set; }
-    public Proveedor Proveedor { get; set; }
+    public Proveedor Proveedor { get; set; } = null!;
     public int UsuarioId { get; set; }
-    public Usuario Usuario { get; set; }
+    public Usuario Usuario { get; set; } = null!;
 
-    public ICollection<DetalleCompra> DetallesCompras { get; set; }
+    public ICollection<DetalleCompra> DetallesCompras { get; set; } = new List<DetalleCompra>();
 
 
     public Compra()
@@ -33,11 +32,11 @@ public class Compra
         UsuarioId = usuarioId;
         DetallesCompras = detalles;
 
-        FechaCompra = DateTime.UtcNow;
-        Estado = "En proceso"; //Posible cambio con enums
-        CreatedAt = DateTime.UtcNow;
+        var ahora = DateTimeOffset.UtcNow;
+        FechaCompra = ahora;
+        Estado = "En proceso";
+        CreatedAt = ahora;
         UpdatedAt = null;
         DeletedAt = null;
     }
 }
-

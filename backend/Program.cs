@@ -30,6 +30,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 //servicios
 builder.Services.AddScoped<ProveedorService>();
 builder.Services.AddScoped<CompraService>();
+builder.Services.AddScoped<ReporteService>();
 
 // Autenticación y usuarios (Carlos)
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();

@@ -11,9 +11,9 @@ public class DetalleCompra
 
 
     public int CompraId { get; set; }
-    public Compra Compra { get; set; }
+    public Compra Compra { get; set; } = null!;
     public int MaterialId { get; set; }
-    public Material Material { get; set; }
+    public Material Material { get; set; } = null!;
 
     public DetalleCompra(int cantidad, decimal precioUnitario, decimal subtotal, int materialId)
     {
@@ -22,7 +22,7 @@ public class DetalleCompra
         Subtotal = subtotal;
         MaterialId = materialId;
 
-        CreatedAt = DateTime.UtcNow;
+        CreatedAt = DateTimeOffset.UtcNow;
         UpdatedAt = null;
     }
 }
