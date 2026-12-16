@@ -14,78 +14,99 @@ namespace backend.Modules
         }
 
         [HttpPost]
-        public async Task<ActionResult> CrearCompra(CompraCreateDto compraDto)
+        public async Task<ActionResult<CompraResponseDto>> CrearCompra(CompraCreateDto compraDto)
         {
             try
             {
-                //validaciones
-
                 var usuarioId = 1; //Se obtendra mas adelante
 
-                await _service.CrearCompra(compraDto, usuarioId);
+                var compra = await _service.CrearCompra(compraDto, usuarioId);
 
-                return Created();
+                return CreatedAtAction(
+                    nameof(ObtenerCompra),
+                    new { idCompra = compra.CompraId },
+                    compra);
             }
             catch (NotFoundException ex)
             {
                 return NotFound(new { mensaje = ex.Message });
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
                 return BadRequest(new { mensaje = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { mensaje = ex.Message });
             }
         }
 
         [HttpGet]
         public async Task<ActionResult<List<CompraResponseDto>>> ObtenerCompras()
         {
+            var compras = await _service.ObtenerCompras();
+
+            return Ok(compras);
+        }
+
+        [HttpGet("{idCompra:int}")]
+        public async Task<ActionResult<CompraResponseDto>> ObtenerCompra(int idCompra)
+        {
             try
             {
-                var compras = await _service.ObtenerCompras();
+                var compra = await _service.ObtenerCompra(idCompra);
 
-                return Ok(compras);
+                return Ok(compra);
             }
-            catch (Exception ex)
+            catch (NotFoundException ex)
             {
-                return BadRequest(new { mensaje = ex.Message });
+                return NotFound(new { mensaje = ex.Message });
             }
         }
 
         [HttpPatch("{idCompra:int}")]
-        public async Task<ActionResult> ModificarCompra(int idCompra, CompraModifyDto compraDto)
+        public async Task<ActionResult<CompraResponseDto>> ModificarCompra(int idCompra, CompraModifyDto compraDto)
         {
             try
             {
-                await _service.ModificarCompra(idCompra, compraDto);
+                var compra = await _service.ModificarCompra(idCompra, compraDto);
 
-                return Ok();
+                return Ok(compra);
             }
             catch (NotFoundException ex)
             {
                 return NotFound(new { mensaje = ex.Message });
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
                 return BadRequest(new { mensaje = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { mensaje = ex.Message });
             }
         }
 
         [HttpPatch("{idCompra:int}/detalles/{idDetalle:int}")]
-        public async Task<ActionResult> ModificarDetalleCompra(int idCompra, int idDetalle, DetalleCompraModifyDto detalleDto)
+        public async Task<ActionResult<CompraResponseDto>> ModificarDetalleCompra(int idCompra, int idDetalle, DetalleCompraModifyDto detalleDto)
         {
             try
             {
-                await _service.ModificarDetalleCompra(idCompra, idDetalle, detalleDto);
+                var compra = await _service.ModificarDetalleCompra(idCompra, idDetalle, detalleDto);
 
-                return Ok();
+                return Ok(compra);
             }
             catch (NotFoundException ex)
             {
                 return NotFound(new { mensaje = ex.Message });
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
                 return BadRequest(new { mensaje = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new { mensaje = ex.Message });
             }
         }
     }

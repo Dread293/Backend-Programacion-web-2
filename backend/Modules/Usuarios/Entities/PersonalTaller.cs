@@ -8,7 +8,7 @@ public class PersonalTaller
 
     // Relaciones
     public Usuario Usuario { get; set; } = null!;
-    // public ICollection<OrdenTrabajo> OrdenesTrabajo { get; set; } = new List<OrdenTrabajo>();
-    // public ICollection<MovimientoInventario> MovimientosInventario { get; set; } = new List<MovimientoInventario>();
-    // public ICollection<EquipoTaller> Equipos { get; set; } = new List<EquipoTaller>();
+    public ICollection<OrdenTrabajo> OrdenesTrabajo { get; set; } = new List<OrdenTrabajo>();
+    public ICollection<MovimientoInventario> MovimientosInventario { get; set; } = new List<MovimientoInventario>();
+    public ICollection<EquipoTaller> Equipos { get; set; } = new List<EquipoTaller>();
 }

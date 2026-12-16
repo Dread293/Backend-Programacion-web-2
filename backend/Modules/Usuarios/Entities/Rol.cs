@@ -10,6 +10,6 @@ public class Rol
 
     public ICollection<Usuario>Usuarios { get; set; }=new List<Usuario>();
 
-    // public ICollection<EnvioComunicacion>Envios {get; set; }=new List<EnvioComunicacion>();
+    public ICollection<EnvioComunicacion>Envios {get; set; }=new List<EnvioComunicacion>();
 
 }

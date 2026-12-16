@@ -7,5 +7,5 @@ public class Secretaria
     public decimal? MetaMensual { get; set; }
     public Usuario Usuario { get; set; } = null!;
 
-    // public ICollection<Pedido> Pedidos { get; set; } = new List<Pedido>();
+    public ICollection<Pedido> Pedidos { get; set; } = new List<Pedido>();
 }

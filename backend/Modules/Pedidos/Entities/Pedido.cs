@@ -1,5 +1,8 @@
 
-using Backend.Modules;
+
+
+
+
 
 namespace backend.Modules;
 
@@ -29,12 +32,12 @@ public class Pedido
     public ICollection<DetallePedido> Detalles { get; set; } = new List<DetallePedido>();
     public ICollection<Proforma> Proformas { get; set; } = new List<Proforma>();
     public ICollection<Pago> Pagos { get; set; } = new List<Pago>();
-    // public ICollection<ArchivoAdjunto> Archivos { get; set; } = new List<ArchivoAdjunto>();
-    // public ICollection<Diseno> Disenos { get; set; } = new List<Diseno>();
-    // public ICollection<OrdenTrabajo> Ordenes { get; set; } = new List<OrdenTrabajo>();
-    // public ICollection<Alerta> Alertas { get; set; } = new List<Alerta>();
-    // public ICollection<NotificacionInterna> Notificaciones { get; set; } = new List<NotificacionInterna>();
-    // public ICollection<EnvioComunicacion> Comunicaciones { get; set; } = new List<EnvioComunicacion>();
+    public ICollection<ArchivoAdjunto> Archivos { get; set; } = new List<ArchivoAdjunto>();
+    public ICollection<Diseno> Disenos { get; set; } = new List<Diseno>();
+    public ICollection<OrdenTrabajo> Ordenes { get; set; } = new List<OrdenTrabajo>();
+    public ICollection<Alerta> Alertas { get; set; } = new List<Alerta>();
+    public ICollection<NotificacionInterna> Notificaciones { get; set; } = new List<NotificacionInterna>();
+    public ICollection<EnvioComunicacion> Comunicaciones { get; set; } = new List<EnvioComunicacion>();
     public ICollection<HistorialEstadoPedido> Historial { get; set; } = new List<HistorialEstadoPedido>();
     // 1 a N: un tipo de trabajo -> muchos detalles de pedido
 }

@@ -6,6 +6,6 @@ public class Administrador
     public string? NivelAcceso { get; set; }
     public Usuario Usuario { get; set; } = null!;
 
-    // public ICollection<OrdenTrabajo> OrdenesTrabajo { get; set; } = new List<OrdenTrabajo>();
+    public ICollection<OrdenTrabajo> OrdenesTrabajo { get; set; } = new List<OrdenTrabajo>();
 
 }

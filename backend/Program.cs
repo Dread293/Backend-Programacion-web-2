@@ -3,7 +3,9 @@ using backend.Infrastructure.Data;
 using backend.Infrastructure.DependencyInjection;
 using backend.Infrastructure.WebSockets;
 using backend.Modules;
+using backend.Modules.Autenticacion;
 using DotNetEnv;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -18,6 +20,17 @@ builder.Services.AddControllers();
 // Autenticación OAuth
 builder.Services.AddOAuthProviders(builder.Configuration);
 
+// Autenticación JWT
+builder.Services.AddJwtAuth(builder.Configuration);
+
+// CORS para el frontend
+var frontendUrl = (builder.Configuration["OAuth:FrontendUrl"] ?? "http://localhost:4200").TrimEnd('/');
+
+builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
+    policy.WithOrigins(frontendUrl)
+          .AllowAnyHeader()
+          .AllowAnyMethod()));
+
 // Conexión a PostgreSQL
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
@@ -29,8 +42,15 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Servicios existentes
 builder.Services.AddScoped<ProveedorService>();
 builder.Services.AddScoped<CompraService>();
+builder.Services.AddScoped<ReporteService>();
 
-// Servicio de comunicación en tiempo real
+// Autenticación y usuarios
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<RolService>();
+builder.Services.AddScoped<UsuarioService>();
+
+// SignalR y notificaciones
 builder.Services.AddSignalR();
 builder.Services.AddScoped<NotificacionService>();
 builder.Services.AddScoped<AlertaService>();
@@ -45,7 +65,17 @@ if (app.Environment.IsDevelopment())
     app.MapGet("/", () => Results.Redirect("/scalar/v1"));
 }
 
+// Creación de roles base y administrador inicial
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    await DbSeeder.SembrarAsync(scope.ServiceProvider);
+}
+
 app.UseHttpsRedirection();
+
+// CORS antes de autenticación y autorización
+app.UseCors("Frontend");
 
 app.UseAuthentication();
 app.UseAuthorization();
