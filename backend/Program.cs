@@ -1,33 +1,44 @@
+
 using backend.Infrastructure.Data;
 using backend.Infrastructure.DependencyInjection;
+using backend.Infrastructure.WebSockets;
 using backend.Modules;
 using DotNetEnv;
 using Microsoft.EntityFrameworkCore;
-using Scalar.AspNetCore;                            
-
+using Scalar.AspNetCore;
 
 Env.TraversePath().Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
-
-builder.Services.AddOpenApi();                          
+// Servicios generales
+builder.Services.AddOpenApi();
 builder.Services.AddControllers();
-builder.Services.AddOAuthProviders(builder.Configuration);   
 
-//conexion
+// Autenticación OAuth
+builder.Services.AddOAuthProviders(builder.Configuration);
+
+// Conexión a PostgreSQL
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    );
 });
 
-//servicios
+// Servicios existentes
 builder.Services.AddScoped<ProveedorService>();
 builder.Services.AddScoped<CompraService>();
 
+// Servicio de comunicación en tiempo real
+builder.Services.AddSignalR();
+builder.Services.AddScoped<NotificacionService>();
+builder.Services.AddScoped<AlertaService>();
+
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())                    
+// Configuración de desarrollo
+if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
@@ -35,8 +46,14 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseAuthentication();    
+
+app.UseAuthentication();
 app.UseAuthorization();
+
+// Controladores
 app.MapControllers();
+
+// Hub de notificaciones
+app.MapHub<NotificacionHub>("/hubs/notificaciones");
 
 app.Run();
