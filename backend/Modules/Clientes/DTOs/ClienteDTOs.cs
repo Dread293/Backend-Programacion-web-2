@@ -1,57 +1,52 @@
-// Ruta: Modules/Clientes/DTOs/ClienteDTOs.cs
 using System.ComponentModel.DataAnnotations;
 
-namespace Backend.Modules.Clientes.DTOs;
+namespace backend.Modules;
 
-public class ClienteCreateDTO
+public class ClienteCreateDto
 {
-    [MaxLength(120)]
+    [StringLength(150)]
     public string? Nombre { get; set; }
 
-    [MaxLength(150)]
+    [StringLength(150)]
     public string? Empresa { get; set; }
 
-    [MaxLength(30)]
+    [StringLength(30)]
     public string? NitCi { get; set; }
 
-    [MaxLength(30)]
+    [StringLength(30)]
     public string? Telefono { get; set; }
 
     [EmailAddress]
-    [MaxLength(150)]
+    [StringLength(150)]
     public string? Correo { get; set; }
 
-    [MaxLength(255)]
+    [StringLength(250)]
     public string? Direccion { get; set; }
-
-    public DateTime? FechaRegistro { get; set; }
 }
 
-public class ClienteUpdateDTO
+public class ClienteModifyDto
 {
-    [MaxLength(120)]
+    [StringLength(150)]
     public string? Nombre { get; set; }
 
-    [MaxLength(150)]
+    [StringLength(150)]
     public string? Empresa { get; set; }
 
-    [MaxLength(30)]
+    [StringLength(30)]
     public string? NitCi { get; set; }
 
-    [MaxLength(30)]
+    [StringLength(30)]
     public string? Telefono { get; set; }
 
     [EmailAddress]
-    [MaxLength(150)]
+    [StringLength(150)]
     public string? Correo { get; set; }
 
-    [MaxLength(255)]
+    [StringLength(250)]
     public string? Direccion { get; set; }
-
-    public DateTime? FechaRegistro { get; set; }
 }
 
-public record ClienteResponseDTO(
+public record ClienteResponseDto(
     int IdCliente,
     string? Nombre,
     string? Empresa,
@@ -64,15 +59,7 @@ public record ClienteResponseDTO(
     DateTime? UpdatedAt
 );
 
-public record ClienteConPedidosResponseDTO(
-    int IdCliente,
-    string? Nombre,
-    string? Empresa,
-    string? NitCi,
-    IEnumerable<PedidoClienteResumenDTO> Pedidos
-);
-
-public record PedidoClienteResumenDTO(
+public record ClientePedidoResumenDto(
     int IdPedido,
     string? Codigo,
     DateTime? FechaPedido,
@@ -81,4 +68,9 @@ public record PedidoClienteResumenDTO(
     string? Prioridad,
     decimal? Total,
     decimal? Saldo
+);
+
+public record ClienteConPedidosResponseDto(
+    ClienteResponseDto Cliente,
+    ICollection<ClientePedidoResumenDto> Pedidos
 );

@@ -1,169 +1,129 @@
-// Ruta: Modules/Clientes/Controllers/ClienteController.cs
-using Backend.Data;
-using Backend.Modules.Clientes.DTOs;
-using Backend.Modules.Clientes.Models;
+using backend.Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace Backend.Modules.Clientes.Controllers;
+namespace backend.Modules;
 
+[Route("api/[controller]")]
 [ApiController]
-[Route("api/cliente")]
 public class ClienteController : ControllerBase
 {
-    private readonly AppDbContext _context;
+    private readonly ApplicationDbContext _context;
 
-    public ClienteController(AppDbContext context)
+    public ClienteController(ApplicationDbContext context)
     {
         _context = context;
     }
 
-    // LISTAR CLIENTES ACTIVOS
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<ClienteResponseDTO>>> GetAll()
-    {
-        var clientes = await _context.Cliente
-            .AsNoTracking()
-            .Where(x => x.DeletedAt == null)
-            .OrderBy(x => x.IdCliente)
-            .ToListAsync();
-
-        return Ok(clientes.Select(ToResponse));
-    }
-
-    // CONSULTAR UN CLIENTE
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<ClienteResponseDTO>> GetById(int id)
-    {
-        var cliente = await _context.Cliente
-            .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.IdCliente == id && x.DeletedAt == null);
-
-        if (cliente is null)
-            return NotFound(new { message = "Cliente no encontrado." });
-
-        return Ok(ToResponse(cliente));
-    }
-
-    // CONSULTAR LOS PEDIDOS DE UN CLIENTE
-    [HttpGet("{id:int}/pedidos")]
-    public async Task<ActionResult<ClienteConPedidosResponseDTO>> GetPedidos(int id)
-    {
-        var cliente = await _context.Cliente.AsNoTracking()
-            .FirstOrDefaultAsync(x => x.IdCliente == id && x.DeletedAt == null);
-
-        if (cliente is null)
-            return NotFound(new { message = "Cliente no encontrado." });
-
-        var pedidos = await _context.Pedido.AsNoTracking()
-            .Where(p => p.IdCliente == id)
-            .OrderByDescending(p => p.FechaPedido)
-            .Select(p => new PedidoClienteResumenDTO(
-                p.IdPedido,
-                p.Codigo,
-                p.FechaPedido,
-                p.FechaEntrega,
-                p.Estado,
-                p.Prioridad,
-                p.Total,
-                p.Saldo
-            ))
-            .ToListAsync();
-
-        var response = new ClienteConPedidosResponseDTO(
-            cliente.IdCliente,
-            cliente.Nombre,
-            cliente.Empresa,
-            cliente.NitCi,
-            pedidos
-        );
-
-        return Ok(response);
-    }
-
-    // REGISTRAR CLIENTE
     [HttpPost]
-    public async Task<ActionResult<ClienteResponseDTO>> Create([FromBody] ClienteCreateDTO dto)
+    public async Task<ActionResult<ClienteResponseDto>> CrearCliente(ClienteCreateDto dto)
     {
         var cliente = new Cliente
         {
-            Nombre = Clean(dto.Nombre),
-            Empresa = Clean(dto.Empresa),
-            NitCi = Clean(dto.NitCi),
-            Telefono = Clean(dto.Telefono),
-            Correo = Clean(dto.Correo),
-            Direccion = Clean(dto.Direccion),
-            FechaRegistro = dto.FechaRegistro ?? DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow,
-            DeletedAt = null
+            Nombre = Limpiar(dto.Nombre),
+            Empresa = Limpiar(dto.Empresa),
+            NitCi = Limpiar(dto.NitCi),
+            Telefono = Limpiar(dto.Telefono),
+            Correo = Limpiar(dto.Correo),
+            Direccion = Limpiar(dto.Direccion),
+            FechaRegistro = DateTime.UtcNow,
+            CreatedAt = DateTime.UtcNow
         };
 
-        _context.Cliente.Add(cliente);
+        _context.Clientes.Add(cliente);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetById), new { id = cliente.IdCliente }, ToResponse(cliente));
+        return CreatedAtAction(nameof(ObtenerClientePorId),
+            new { idCliente = cliente.IdCliente }, Mapear(cliente));
     }
 
-    // ACTUALIZAR DATOS DEL CLIENTE
-    [HttpPut("{id:int}")]
-    public async Task<IActionResult> Update(int id, [FromBody] ClienteUpdateDTO dto)
+    [HttpGet]
+    public async Task<ActionResult<List<ClienteResponseDto>>> ObtenerClientes()
     {
-        var cliente = await _context.Cliente
-            .FirstOrDefaultAsync(x => x.IdCliente == id && x.DeletedAt == null);
+        var clientes = await _context.Clientes
+            .AsNoTracking()
+            .Where(c => c.DeletedAt == null)
+            .OrderBy(c => c.Nombre)
+            .ToListAsync();
 
-        if (cliente is null)
-            return NotFound(new { message = "Cliente no encontrado." });
+        return Ok(clientes.Select(Mapear).ToList());
+    }
 
-        cliente.Nombre = Clean(dto.Nombre);
-        cliente.Empresa = Clean(dto.Empresa);
-        cliente.NitCi = Clean(dto.NitCi);
-        cliente.Telefono = Clean(dto.Telefono);
-        cliente.Correo = Clean(dto.Correo);
-        cliente.Direccion = Clean(dto.Direccion);
-        cliente.FechaRegistro = dto.FechaRegistro;
+    [HttpGet("{idCliente:int}")]
+    public async Task<ActionResult<ClienteResponseDto>> ObtenerClientePorId(int idCliente)
+    {
+        var cliente = await _context.Clientes.AsNoTracking()
+            .FirstOrDefaultAsync(c => c.IdCliente == idCliente && c.DeletedAt == null);
+
+        if (cliente == null)
+            return NotFound(new { mensaje = "No se encontró el cliente." });
+
+        return Ok(Mapear(cliente));
+    }
+
+    [HttpPatch("{idCliente:int}")]
+    public async Task<ActionResult<ClienteResponseDto>> ModificarCliente(
+        int idCliente, ClienteModifyDto dto)
+    {
+        var cliente = await _context.Clientes
+            .FirstOrDefaultAsync(c => c.IdCliente == idCliente && c.DeletedAt == null);
+
+        if (cliente == null)
+            return NotFound(new { mensaje = "No se encontró el cliente." });
+
+        cliente.Nombre = Limpiar(dto.Nombre);
+        cliente.Empresa = Limpiar(dto.Empresa);
+        cliente.NitCi = Limpiar(dto.NitCi);
+        cliente.Telefono = Limpiar(dto.Telefono);
+        cliente.Correo = Limpiar(dto.Correo);
+        cliente.Direccion = Limpiar(dto.Direccion);
         cliente.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
-
-        return Ok(new
-        {
-            message = "Cliente actualizado correctamente.",
-            data = ToResponse(cliente)
-        });
+        return Ok(Mapear(cliente));
     }
 
-    // ELIMINACIÓN LÓGICA: CONSERVA EL HISTORIAL Y LOS PEDIDOS DEL CLIENTE
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
+    [HttpDelete("{idCliente:int}")]
+    public async Task<IActionResult> EliminarCliente(int idCliente)
     {
-        var cliente = await _context.Cliente
-            .FirstOrDefaultAsync(x => x.IdCliente == id && x.DeletedAt == null);
+        var cliente = await _context.Clientes
+            .FirstOrDefaultAsync(c => c.IdCliente == idCliente && c.DeletedAt == null);
 
-        if (cliente is null)
-            return NotFound(new { message = "Cliente no encontrado." });
+        if (cliente == null)
+            return NotFound(new { mensaje = "No se encontró el cliente." });
 
+        // Baja lógica: conserva los pedidos y el historial asociados.
         cliente.DeletedAt = DateTime.UtcNow;
         cliente.UpdatedAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
 
-        return Ok(new { message = "Cliente eliminado lógicamente. Sus pedidos e historial se conservaron." });
+        return NoContent();
     }
 
-    private static string? Clean(string? value)
-        => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    [HttpGet("{idCliente:int}/pedidos")]
+    public async Task<ActionResult<ClienteConPedidosResponseDto>> ObtenerPedidosCliente(int idCliente)
+    {
+        var cliente = await _context.Clientes.AsNoTracking()
+            .FirstOrDefaultAsync(c => c.IdCliente == idCliente && c.DeletedAt == null);
 
-    private static ClienteResponseDTO ToResponse(Cliente cliente)
-        => new(
-            cliente.IdCliente,
-            cliente.Nombre,
-            cliente.Empresa,
-            cliente.NitCi,
-            cliente.Telefono,
-            cliente.Correo,
-            cliente.Direccion,
-            cliente.FechaRegistro,
-            cliente.CreatedAt,
-            cliente.UpdatedAt
-        );
+        if (cliente == null)
+            return NotFound(new { mensaje = "No se encontró el cliente." });
+
+        var pedidos = await _context.Pedidos.AsNoTracking()
+            .Where(p => p.IdCliente == idCliente)
+            .OrderByDescending(p => p.FechaPedido)
+            .Select(p => new ClientePedidoResumenDto(
+                p.IdPedido, p.Codigo, p.FechaPedido, p.FechaEntrega,
+                p.Estado, p.Prioridad, p.Total, p.Saldo))
+            .ToListAsync();
+
+        return Ok(new ClienteConPedidosResponseDto(Mapear(cliente), pedidos));
+    }
+
+    private static ClienteResponseDto Mapear(Cliente c) => new(
+        c.IdCliente, c.Nombre, c.Empresa, c.NitCi, c.Telefono,
+        c.Correo, c.Direccion, c.FechaRegistro, c.CreatedAt, c.UpdatedAt);
+
+    private static string? Limpiar(string? valor) =>
+        string.IsNullOrWhiteSpace(valor) ? null : valor.Trim();
 }
