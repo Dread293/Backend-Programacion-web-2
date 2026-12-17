@@ -641,6 +641,9 @@ namespace backend.Migrations
                     b.Property<DateTime?>("Fecha")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int?>("IdAlmacen")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("IdMaterial")
                         .HasColumnType("integer");
 
@@ -657,6 +660,8 @@ namespace backend.Migrations
                         .HasColumnType("text");
 
                     b.HasKey("IdMovimiento");
+
+                    b.HasIndex("IdAlmacen");
 
                     b.HasIndex("IdMaterial");
 
@@ -957,7 +962,7 @@ namespace backend.Migrations
                     b.Property<int>("ProveedorId")
                         .HasColumnType("integer");
 
-                    b.Property<DateTimeOffset>("UpdatedAt")
+                    b.Property<DateTimeOffset?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("ProveedorMaterialId");
@@ -1349,6 +1354,11 @@ namespace backend.Migrations
 
             modelBuilder.Entity("backend.Modules.MovimientoInventario", b =>
                 {
+                    b.HasOne("backend.Modules.Almacen", "Almacen")
+                        .WithMany("Movimientos")
+                        .HasForeignKey("IdAlmacen")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("backend.Modules.Material", "Material")
                         .WithMany("Movimientos")
                         .HasForeignKey("IdMaterial")
@@ -1363,6 +1373,8 @@ namespace backend.Migrations
                         .WithMany("MovimientosInventario")
                         .HasForeignKey("IdUsuarioTaller")
                         .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Almacen");
 
                     b.Navigation("Material");
 
@@ -1543,6 +1555,8 @@ namespace backend.Migrations
 
             modelBuilder.Entity("backend.Modules.Almacen", b =>
                 {
+                    b.Navigation("Movimientos");
+
                     b.Navigation("Stocks");
                 });
 
