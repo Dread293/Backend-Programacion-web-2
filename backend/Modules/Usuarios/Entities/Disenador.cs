@@ -8,5 +8,5 @@ public class Disenador
 
     // Relaciones
     public Usuario Usuario { get; set; } = null!;
-    // public ICollection<Diseno> Disenos { get; set; } = new List<Diseno>();
+    public ICollection<Diseno> Disenos { get; set; } = new List<Diseno>();
 }

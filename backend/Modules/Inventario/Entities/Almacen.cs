@@ -2,18 +2,15 @@ namespace backend.Modules;
 
 public class Almacen
 {
-    public int AlmacenId { get; set; }
-
-    public string Nombre { get; set; } = null!;
+    public int IdAlmacen { get; set; }
+    public string Nombre { get; set; } = string.Empty;
     public string? Ubicacion { get; set; }
     public string? Responsable { get; set; }
+    public bool Estado { get; set; }
+    public DateTime? CreatedAt { get; set; }
+    public DateTime? UpdatedAt { get; set; }
+    public DateTime? DeletedAt { get; set; }
 
-    public short Estado { get; set; }
-
-    public DateTimeOffset? CreatedAt { get; set; }
-    public DateTimeOffset? UpdatedAt { get; set; }
-    public DateTimeOffset? DeletedAt { get; set; }
-
-    // Un almacén puede tener varios registros de stock
-    public ICollection<StockAlmacen> StocksAlmacen { get; set; } = new List<StockAlmacen>();
+    // 1 a N: un almacén -> muchas filas de stock
+    public ICollection<StockAlmacen> Stocks { get; set; } = new List<StockAlmacen>();
 }

@@ -13,7 +13,7 @@ public class Proveedor
     public DateTimeOffset? DeletedAt { get; set; }
 
 
-    public ICollection<ProveedorMaterial> ProveedorMateriales { get; set; }
+    public ICollection<ProveedorMaterial> ProveedorMateriales { get; set; } = new List<ProveedorMaterial>();
 
     public Proveedor(string nombre, string tipoInsumo, string? telefono = null, string? correo = null)
     {
@@ -23,7 +23,7 @@ public class Proveedor
         Correo = correo;
 
         Estado = "Activo";//Posible cambio con enums
-        CreatedAt = DateTime.UtcNow;
+        CreatedAt = DateTimeOffset.UtcNow;
         UpdatedAt = null;
         DeletedAt = null;
     }
