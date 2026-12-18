@@ -1,7 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace backend.Modules
 {
+    [Authorize] 
     [Route("api/[controller]")]
     [ApiController]
     public class CompraController : ControllerBase
@@ -18,7 +21,8 @@ namespace backend.Modules
         {
             try
             {
-                var usuarioId = 1; //Se obtendra mas adelante
+                if (!int.TryParse(User.FindFirstValue("sub"), out var usuarioId))
+                    return Unauthorized(new { mensaje = "Token inválido." });
 
                 var compra = await _service.CrearCompra(compraDto, usuarioId);
 
