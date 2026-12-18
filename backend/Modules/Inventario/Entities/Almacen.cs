@@ -1,4 +1,4 @@
-namespace backend.Modules;
+﻿namespace backend.Modules;
 
 public class Almacen
 {
@@ -11,6 +11,7 @@ public class Almacen
     public DateTime? UpdatedAt { get; set; }
     public DateTime? DeletedAt { get; set; }
 
-    // 1 a N: un almacén -> muchas filas de stock
+    // 1 a N: un almacÃ©n -> muchas filas de stock
     public ICollection<StockAlmacen> Stocks { get; set; } = new List<StockAlmacen>();
+    public ICollection<MovimientoInventario> Movimientos { get; set; } = new List<MovimientoInventario>();
 }

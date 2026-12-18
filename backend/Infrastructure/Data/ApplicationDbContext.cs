@@ -1,4 +1,4 @@
-using backend.Modules;
+﻿using backend.Modules;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -92,6 +92,11 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<CategoriaMaterial>().HasKey(x => x.IdCategoria);
         modelBuilder.Entity<MovimientoInventario>().HasKey(x => x.IdMovimiento);
         modelBuilder.Entity<Almacen>().HasKey(x => x.IdAlmacen);
+        modelBuilder.Entity<MovimientoInventario>()
+            .HasOne(x => x.Almacen)
+            .WithMany(p => p.Movimientos)
+            .HasForeignKey(x => x.IdAlmacen)
+            .OnDelete(DeleteBehavior.NoAction);
         modelBuilder.Entity<StockAlmacen>().HasKey(x => x.IdStock);
         modelBuilder.Entity<Proveedor>().HasKey(x => x.ProveedorId);
         modelBuilder.Entity<ProveedorMaterial>().HasKey(x => x.ProveedorMaterialId);
@@ -357,7 +362,7 @@ public class ApplicationDbContext : DbContext
             .HasForeignKey<ReciboInterno>(r => r.IdPago)
             .OnDelete(DeleteBehavior.NoAction);
 
-        // ===== ÍNDICES ÚNICOS =====
+        // ===== ÃNDICES ÃšNICOS =====
         modelBuilder.Entity<StockAlmacen>().HasIndex(x => new { x.IdAlmacen, x.IdMaterial }).IsUnique();
         modelBuilder.Entity<CategoriaMaterial>().HasIndex(x => x.Nombre).IsUnique();
         modelBuilder.Entity<Compra>().HasIndex(x => x.Numero).IsUnique();
