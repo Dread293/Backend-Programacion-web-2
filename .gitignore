@@ -279,3 +279,5 @@ __pycache__/
 .env
 .env.*
 !.env.example
+# Archivos de respaldo locales
+*.backup.*

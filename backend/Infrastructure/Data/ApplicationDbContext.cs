@@ -63,6 +63,7 @@ public class ApplicationDbContext : DbContext
     // Notificaciones
     public DbSet<NotificacionInterna> NotificacionesInternas => Set<NotificacionInterna>();
     public DbSet<Alerta> Alertas => Set<Alerta>();
+    public DbSet<LecturaEnvio> LecturasEnvios => Set<LecturaEnvio>();
 
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -105,6 +106,7 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Pago>().HasKey(x => x.IdPago);
         modelBuilder.Entity<ReciboInterno>().HasKey(x => x.IdRecibo);
         modelBuilder.Entity<EnvioComunicacion>().HasKey(x => x.IdEnvio);
+        modelBuilder.Entity<LecturaEnvio>().HasKey(x => new { x.IdEnvio, x.IdUsuario });
         modelBuilder.Entity<NotificacionInterna>().HasKey(x => x.IdNotificacion);
         modelBuilder.Entity<Alerta>().HasKey(x => x.IdAlerta);
 
@@ -329,6 +331,18 @@ public class ApplicationDbContext : DbContext
             .HasOne(x => x.RolDestino)
             .WithMany(p => p.Envios)
             .HasForeignKey(x => x.IdRolDestino)
+            .OnDelete(DeleteBehavior.NoAction);
+        // Lecturas individuales de comunicaciones
+        modelBuilder.Entity<LecturaEnvio>()
+            .HasOne(x => x.EnvioComunicacion)
+            .WithMany(p => p.Lecturas)
+            .HasForeignKey(x => x.IdEnvio)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<LecturaEnvio>()
+            .HasOne(x => x.Usuario)
+            .WithMany(p => p.LecturasEnvios)
+            .HasForeignKey(x => x.IdUsuario)
             .OnDelete(DeleteBehavior.NoAction);
 
         // ===== RELACIONES 1:1 =====

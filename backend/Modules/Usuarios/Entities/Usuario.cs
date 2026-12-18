@@ -25,4 +25,5 @@ public class Usuario
     public ICollection<HistorialEstadoPedido> HistorialEstados { get; set; } = new List<HistorialEstadoPedido>();
     public ICollection<EnvioComunicacion> EnviosEnviados { get; set; } = new List<EnvioComunicacion>();
     public ICollection<EnvioComunicacion> EnviosRecibidos { get; set; } = new List<EnvioComunicacion>();
+    public ICollection<LecturaEnvio> LecturasEnvios { get; set; } = new List<LecturaEnvio>();
 }

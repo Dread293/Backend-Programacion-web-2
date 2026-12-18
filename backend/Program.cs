@@ -14,7 +14,28 @@ Env.TraversePath().Load();
 var builder = WebApplication.CreateBuilder(args);
 
 // Servicios generales
-builder.Services.AddOpenApi();
+
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, cancellationToken) =>
+    {
+        document.Components ??= new Microsoft.OpenApi.OpenApiComponents();
+
+        document.Components.SecuritySchemes ??= new Dictionary<string, Microsoft.OpenApi.IOpenApiSecurityScheme>();
+
+        document.Components.SecuritySchemes.Add("Bearer",
+            new Microsoft.OpenApi.OpenApiSecurityScheme
+            {
+                Type = Microsoft.OpenApi.SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Introduce el token JWT."
+            });
+
+        return Task.CompletedTask;
+    });
+});
+
 builder.Services.AddControllers();
 
 // Autenticación OAuth
@@ -55,13 +76,23 @@ builder.Services.AddSignalR();
 builder.Services.AddScoped<NotificacionService>();
 builder.Services.AddScoped<AlertaService>();
 
+// Finanzas
+builder.Services.AddScoped<PagoService>();
+builder.Services.AddScoped<ReciboService>();
+
+// Comunicaciones
+builder.Services.AddScoped<EnvioComunicacionService>();
+
 var app = builder.Build();
 
 // Configuración de desarrollo
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.MapScalarApiReference(options =>
+    {
+        options.AddPreferredSecuritySchemes("Bearer");
+    });
     app.MapGet("/", () => Results.Redirect("/scalar/v1"));
 }
 

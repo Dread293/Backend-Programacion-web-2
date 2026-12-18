@@ -585,6 +585,24 @@ namespace backend.Migrations
                     b.ToTable("HistorialesEstadoPedido");
                 });
 
+            modelBuilder.Entity("backend.Modules.LecturaEnvio", b =>
+                {
+                    b.Property<int>("IdEnvio")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("IdUsuario")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("FechaLectura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("IdEnvio", "IdUsuario");
+
+                    b.HasIndex("IdUsuario");
+
+                    b.ToTable("LecturasEnvios");
+                });
+
             modelBuilder.Entity("backend.Modules.Material", b =>
                 {
                     b.Property<int>("IdMaterial")
@@ -1341,6 +1359,25 @@ namespace backend.Migrations
                     b.Navigation("Usuarios");
                 });
 
+            modelBuilder.Entity("backend.Modules.LecturaEnvio", b =>
+                {
+                    b.HasOne("backend.Modules.EnvioComunicacion", "EnvioComunicacion")
+                        .WithMany("Lecturas")
+                        .HasForeignKey("IdEnvio")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("backend.Modules.Usuario", "Usuario")
+                        .WithMany("LecturasEnvios")
+                        .HasForeignKey("IdUsuario")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("EnvioComunicacion");
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("backend.Modules.Material", b =>
                 {
                     b.HasOne("backend.Modules.CategoriaMaterial", "Categoria")
@@ -1587,6 +1624,8 @@ namespace backend.Migrations
 
             modelBuilder.Entity("backend.Modules.EnvioComunicacion", b =>
                 {
+                    b.Navigation("Lecturas");
+
                     b.Navigation("NotificacionesInternas");
                 });
 
@@ -1678,6 +1717,8 @@ namespace backend.Migrations
                     b.Navigation("EnviosRecibidos");
 
                     b.Navigation("HistorialEstados");
+
+                    b.Navigation("LecturasEnvios");
 
                     b.Navigation("Notificaciones");
 

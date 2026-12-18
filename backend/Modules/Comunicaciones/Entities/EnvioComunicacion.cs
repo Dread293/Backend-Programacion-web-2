@@ -53,4 +53,5 @@ public class EnvioComunicacion
     public Pedido? Pedido { get; set; }
 
     public ICollection<NotificacionInterna> NotificacionesInternas { get; set; } = new List<NotificacionInterna>();
+    public ICollection<LecturaEnvio> Lecturas { get; set; } = new List<LecturaEnvio>();
 }

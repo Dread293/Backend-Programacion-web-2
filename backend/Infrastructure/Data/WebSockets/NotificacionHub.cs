@@ -1,23 +1,29 @@
-
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
 namespace backend.Infrastructure.WebSockets;
 
+[Authorize]
 public class NotificacionHub : Hub
 {
-    public async Task EnviarNotificacion(string mensaje)
+    public override async Task OnConnectedAsync()
     {
-        await Clients.All.SendAsync(
-            "RecibirNotificacion",
-            mensaje
-        );
-    }
+        // Obtener el ID del usuario desde el JWT autenticado.
+        var usuarioId = Context.User?.FindFirst("sub")?.Value;
 
-    public async Task UnirseAUsuario(int usuarioId)
-    {
+        // Comprobar que el identificador sea válido.
+        if (!int.TryParse(usuarioId, out var idUsuario))
+        {
+            Context.Abort();
+            return;
+        }
+
+        // Incorporar automáticamente la conexión a su propio grupo.
         await Groups.AddToGroupAsync(
             Context.ConnectionId,
-            $"usuario_{usuarioId}"
+            $"usuario_{idUsuario}"
         );
+
+        await base.OnConnectedAsync();
     }
 }

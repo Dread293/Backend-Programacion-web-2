@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Modules;
 
 [ApiController]
 [Route("api/alertas")]
+[Authorize(Roles = "Administrador")]
 public class AlertasController : ControllerBase
 {
     private readonly AlertaService _alertaService;
@@ -13,7 +15,7 @@ public class AlertasController : ControllerBase
         _alertaService = alertaService;
     }
 
-    // Crear una alerta
+    // POST: api/alertas
     [HttpPost]
     public async Task<IActionResult> CrearAlerta(
         [FromBody] AlertaCreateDto dto)
@@ -27,7 +29,7 @@ public class AlertasController : ControllerBase
         );
     }
 
-    // Obtener todas las alertas
+    // GET: api/alertas
     [HttpGet]
     public async Task<IActionResult> ObtenerAlertas()
     {
@@ -36,7 +38,7 @@ public class AlertasController : ControllerBase
         return Ok(alertas);
     }
 
-    // Obtener una alerta por ID
+    // GET: api/alertas/{id}
     [HttpGet("{id}")]
     public async Task<IActionResult> ObtenerAlertaPorId(int id)
     {
@@ -53,7 +55,7 @@ public class AlertasController : ControllerBase
         return Ok(alerta);
     }
 
-    // Actualizar una alerta
+    // PUT: api/alertas/{id}
     [HttpPut("{id}")]
     public async Task<IActionResult> ActualizarAlerta(
         int id,
@@ -75,7 +77,7 @@ public class AlertasController : ControllerBase
         return Ok(resultado);
     }
 
-    // Eliminar una alerta
+    // DELETE: api/alertas/{id}
     [HttpDelete("{id}")]
     public async Task<IActionResult> EliminarAlerta(int id)
     {
@@ -89,9 +91,6 @@ public class AlertasController : ControllerBase
             });
         }
 
-        return Ok(new
-        {
-            mensaje = "Alerta eliminada correctamente."
-        });
+        return NoContent();
     }
 }

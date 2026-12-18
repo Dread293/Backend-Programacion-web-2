@@ -1,4 +1,3 @@
-
 using backend.Infrastructure.Data;
 using backend.Infrastructure.WebSockets;
 using Microsoft.AspNetCore.SignalR;
@@ -19,16 +18,7 @@ public class NotificacionService
         _context = context;
     }
 
-    // Enviar notificación a todos los clientes
-    public async Task EnviarNotificacionGeneral(string mensaje)
-    {
-        await _hubContext.Clients.All.SendAsync(
-            "RecibirNotificacion",
-            mensaje
-        );
-    }
-
-    // Enviar notificación a un usuario específico
+    // Enviar notificacion a un usuario especifico
     public async Task EnviarNotificacionUsuario(
         int usuarioId,
         string mensaje)
@@ -38,61 +28,122 @@ public class NotificacionService
             .SendAsync("RecibirNotificacion", mensaje);
     }
 
+    // Crear una notificacion
     
-public async Task<NotificacionResponseDto> CrearNotificacionAsync(
-    NotificacionCreateDto dto)
-{
-    // Convertir DTO a entidad
-    var notificacion = new NotificacionInterna
+    public async Task<NotificacionResponseDto> CrearNotificacionAsync(
+        NotificacionCreateDto dto)
     {
-        Tipo = dto.Tipo,
-        Mensaje = dto.Mensaje,
-        Fecha = DateTime.UtcNow,
-        Leido = false,
-        IdUsuario = dto.IdUsuario,
-        IdPedido = dto.IdPedido
-    };
+        // Comprobar que el usuario destinatario existe y está activo.
+        var usuarioExiste = await _context.Usuarios
+            .AnyAsync(u =>
+                u.UsuarioId == dto.IdUsuario &&
+                u.DeletedAt == null &&
+                u.Estado != "Inactivo");
 
-    _context.Set<NotificacionInterna>().Add(notificacion);
+        if (!usuarioExiste)
+        {
+            throw new InvalidOperationException(
+                "El usuario destinatario no existe o está inactivo.");
+        }
 
-    await _context.SaveChangesAsync();
+        var notificacion = new NotificacionInterna
+        {
+            Tipo = dto.Tipo,
+            Mensaje = dto.Mensaje,
+            Fecha = DateTime.UtcNow,
+            Leido = false,
+            IdUsuario = dto.IdUsuario,
+            IdPedido = dto.IdPedido
+        };
 
-    // Enviar notificación mediante SignalR
-    await EnviarNotificacionUsuario(
-        dto.IdUsuario,
-        dto.Mensaje
-    );
+        await _context.Set<NotificacionInterna>()
+            .AddAsync(notificacion);
 
-    // Convertir entidad a DTO de respuesta
-    return new NotificacionResponseDto
+        await _context.SaveChangesAsync();
+
+        await EnviarNotificacionUsuario(
+            dto.IdUsuario,
+            dto.Mensaje
+        );
+
+        return ConvertirAResponseDto(notificacion);
+    }
+
+
+    // Obtener todas las notificaciones
+    public async Task<List<NotificacionResponseDto>>
+        ObtenerNotificacionesAsync()
     {
-        IdNotificacion = notificacion.IdNotificacion,
-        Tipo = notificacion.Tipo,
-        Mensaje = notificacion.Mensaje,
-        Fecha = notificacion.Fecha,
-        Leido = notificacion.Leido,
-        IdPedido = notificacion.IdPedido,
-        IdUsuario = notificacion.IdUsuario
-    };
-}
+        var notificaciones = await _context
+            .Set<NotificacionInterna>()
+            .AsNoTracking()
+            .OrderByDescending(n => n.Fecha)
+            .ToListAsync();
 
+        return notificaciones
+            .Select(ConvertirAResponseDto)
+            .ToList();
+    }
 
-    // Obtener las notificaciones de un usuario
-    public async Task<List<NotificacionInterna>> ObtenerNotificacionesUsuarioAsync(
-        int usuarioId)
+    // Obtener notificaciones de un usuario
+    public async Task<List<NotificacionResponseDto>>
+        ObtenerNotificacionesUsuarioAsync(int usuarioId)
     {
-        return await _context.Set<NotificacionInterna>()
+        var notificaciones = await _context
+            .Set<NotificacionInterna>()
+            .AsNoTracking()
             .Where(n => n.IdUsuario == usuarioId)
             .OrderByDescending(n => n.Fecha)
             .ToListAsync();
+
+        return notificaciones
+            .Select(ConvertirAResponseDto)
+            .ToList();
     }
 
-    // Marcar una notificación como leída
+    // Obtener una notificacion por ID
+    public async Task<NotificacionResponseDto?> ObtenerNotificacionPorIdAsync(
+        int id)
+    {
+        var notificacion = await _context
+            .Set<NotificacionInterna>()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(n => n.IdNotificacion == id);
+
+        if (notificacion == null)
+            return null;
+
+        return ConvertirAResponseDto(notificacion);
+    }
+
+    // Actualizar una notificacion
+    public async Task<NotificacionResponseDto?> ActualizarNotificacionAsync(
+        int id,
+        NotificacionUpdateDto dto)
+    {
+        var notificacion = await _context
+            .Set<NotificacionInterna>()
+            .FirstOrDefaultAsync(n => n.IdNotificacion == id);
+
+        if (notificacion == null)
+            return null;
+
+        notificacion.Tipo = dto.Tipo;
+        notificacion.Mensaje = dto.Mensaje;
+        notificacion.IdPedido = dto.IdPedido;
+
+        await _context.SaveChangesAsync();
+
+        return ConvertirAResponseDto(notificacion);
+    }
+
+    // Marcar una notificacion como leida
     public async Task<bool> MarcarComoLeidaAsync(
         int notificacionId,
         int usuarioId)
     {
-        var notificacion = await _context.Set<NotificacionInterna>()
+        var notificacion = await _context
+            .Set<NotificacionInterna>()
             .FirstOrDefaultAsync(n =>
                 n.IdNotificacion == notificacionId &&
                 n.IdUsuario == usuarioId);
@@ -107,4 +158,36 @@ public async Task<NotificacionResponseDto> CrearNotificacionAsync(
         return true;
     }
 
+    // Eliminar una notificacion
+    public async Task<bool> EliminarNotificacionAsync(int id)
+    {
+        var notificacion = await _context
+            .Set<NotificacionInterna>()
+            .FirstOrDefaultAsync(n => n.IdNotificacion == id);
+
+        if (notificacion == null)
+            return false;
+
+        _context.Set<NotificacionInterna>().Remove(notificacion);
+
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
+    // Convertir entidad a DTO
+    private static NotificacionResponseDto ConvertirAResponseDto(
+        NotificacionInterna notificacion)
+    {
+        return new NotificacionResponseDto
+        {
+            IdNotificacion = notificacion.IdNotificacion,
+            Tipo = notificacion.Tipo,
+            Mensaje = notificacion.Mensaje,
+            Fecha = notificacion.Fecha,
+            Leido = notificacion.Leido,
+            IdPedido = notificacion.IdPedido,
+            IdUsuario = notificacion.IdUsuario
+        };
+    }
 }
