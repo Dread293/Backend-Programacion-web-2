@@ -4,7 +4,7 @@ using System.Security.Claims;
 
 namespace backend.Modules
 {
-    [Authorize] 
+    [Authorize(Roles = "Administrador")]
     [Route("api/[controller]")]
     [ApiController]
     public class CompraController : ControllerBase

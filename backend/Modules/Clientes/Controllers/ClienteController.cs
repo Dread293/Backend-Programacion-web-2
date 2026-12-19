@@ -1,9 +1,11 @@
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
 
+[Authorize(Roles = "Administrador,Secretaria")]
 [Route("api/[controller]")]
 [ApiController]
 public class ClienteController : ControllerBase
@@ -82,7 +84,8 @@ public class ClienteController : ControllerBase
         await _context.SaveChangesAsync();
         return Ok(Mapear(cliente));
     }
-
+    
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idCliente:int}")]
     public async Task<IActionResult> EliminarCliente(int idCliente)
     {

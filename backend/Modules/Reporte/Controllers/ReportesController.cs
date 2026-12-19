@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Modules
 {
-    [Authorize]
+    [Authorize(Roles = "Administrador,Secretaria")]
     [Route("api/[controller]")]
     [ApiController]
     public class ReportesController : ControllerBase
@@ -14,7 +14,7 @@ namespace backend.Modules
         {
             _service = service;
         }
-
+        [Authorize(Roles = "Administrador,Secretaria")]
         [HttpGet("pedidos-proximos-vencer")]
         public async Task<ActionResult<List<PedidoProximoVencerResponseDto>>> ObtenerPedidosProximosVencer([FromQuery] int? dias)
         {
@@ -28,7 +28,7 @@ namespace backend.Modules
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
-
+        [Authorize(Roles = "Administrador,Secretaria")]
         [HttpGet("ventas-periodo")]
         public async Task<ActionResult<List<VentasPeriodoResponseDto>>> ObtenerVentasPorPeriodo(
             [FromQuery] DateTime? desde,
@@ -45,7 +45,7 @@ namespace backend.Modules
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
-
+        [Authorize(Roles = "Administrador")]
         [HttpGet("ingresos-periodo")]
         public async Task<ActionResult<List<IngresosPeriodoResponseDto>>> ObtenerIngresosPorPeriodo(
             [FromQuery] DateTime? desde,
@@ -62,7 +62,7 @@ namespace backend.Modules
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
-
+        [Authorize(Roles = "Administrador,Secretaria")]
         [HttpGet("pagos-metodo-tipo")]
         public async Task<ActionResult<List<PagosMetodoTipoResponseDto>>> ObtenerPagosPorMetodoTipo(
             [FromQuery] DateTime? desde,
@@ -78,7 +78,7 @@ namespace backend.Modules
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
-
+        [Authorize(Roles = "Administrador")]
         [HttpGet("compras-periodo-estado")]
         public async Task<ActionResult<List<ComprasPeriodoEstadoResponseDto>>> ObtenerComprasPorPeriodoEstado(
             [FromQuery] DateTime? desde,
@@ -95,7 +95,7 @@ namespace backend.Modules
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
-
+        [Authorize(Roles = "Administrador,PersonalTaller")]
         [HttpGet("stock-material-almacen")]
         public async Task<ActionResult<List<StockMaterialAlmacenResponseDto>>> ObtenerStockPorMaterialAlmacen(
             [FromQuery] int? almacenId,
@@ -111,7 +111,7 @@ namespace backend.Modules
                 return BadRequest(new { mensaje = ex.Message });
             }
         }
-
+        [Authorize(Roles = "Administrador,PersonalTaller")]       
         [HttpGet("materiales-bajo-stock-minimo")]
         public async Task<ActionResult<List<MaterialBajoStockMinimoResponseDto>>> ObtenerMaterialesBajoStockMinimo([FromQuery] int? categoriaId)
         {

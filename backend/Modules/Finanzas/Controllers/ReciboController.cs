@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Modules;
 
+
+[Authorize(Roles = "Administrador,Secretaria")]
 [Route("api/[controller]")]
 [ApiController]
 [Authorize(Roles = "Administrador")]
@@ -81,7 +83,7 @@ public class ReciboController : ControllerBase
             return Conflict(new { mensaje = ex.Message });
         }
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> EliminarRecibo(int id)
     {

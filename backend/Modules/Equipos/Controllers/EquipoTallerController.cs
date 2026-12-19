@@ -1,7 +1,10 @@
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace backend.Modules;
+
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class EquipoTallerController : ControllerBase
@@ -21,6 +24,7 @@ public class EquipoTallerController : ControllerBase
         var x=await _context.EquiposTaller.AsNoTracking().Include(x=>x.Responsable).ThenInclude(x=>x!.Usuario).FirstOrDefaultAsync(x=>x.IdEquipo==idEquipo && x.DeletedAt==null);
         return x is null?NotFound(new{mensaje="Equipo no encontrado."}):Ok(Mapear(x));
     }
+    [Authorize(Roles = "Administrador")]
     [HttpPost]
     public async Task<ActionResult<EquipoTallerResponseDto>> CrearEquipo(EquipoTallerCreateDto dto)
     {
@@ -31,6 +35,7 @@ public class EquipoTallerController : ControllerBase
         _context.EquiposTaller.Add(x); await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(ObtenerEquipoPorId),new{idEquipo=x.IdEquipo},Mapear(await _context.EquiposTaller.AsNoTracking().Include(y=>y.Responsable).ThenInclude(y=>y!.Usuario).FirstAsync(y=>y.IdEquipo==x.IdEquipo)));
     }
+    [Authorize(Roles = "Administrador")]
     [HttpPut("{idEquipo:int}")]
     public async Task<ActionResult<EquipoTallerResponseDto>> ActualizarEquipo(int idEquipo,EquipoTallerUpdateDto dto)
     {
@@ -41,6 +46,7 @@ public class EquipoTallerController : ControllerBase
         x.Codigo=codigo;x.Nombre=dto.Nombre.Trim();x.Marca=dto.Marca;x.FechaAdquisicion=dto.FechaAdquisicion;x.Estado=dto.Estado.Trim();x.Descripcion=dto.Descripcion;x.IdUsuarioResponsable=dto.IdUsuarioResponsable;x.UpdatedAt=DateTime.UtcNow;
         await _context.SaveChangesAsync(); return Ok(Mapear(await _context.EquiposTaller.AsNoTracking().Include(y=>y.Responsable).ThenInclude(y=>y!.Usuario).FirstAsync(y=>y.IdEquipo==idEquipo)));
     }
+    [Authorize(Roles = "Administrador")]
     [HttpPatch("{idEquipo:int}/responsable/{idUsuario:int}")]
     public async Task<IActionResult> AsignarResponsable(int idEquipo,int idUsuario)
     {
@@ -49,6 +55,7 @@ public class EquipoTallerController : ControllerBase
         if(!await _context.PersonalesTaller.AnyAsync(y=>y.UsuarioId==idUsuario))return BadRequest(new{mensaje="El responsable debe pertenecer al personal de taller."});
         x.IdUsuarioResponsable=idUsuario;x.UpdatedAt=DateTime.UtcNow;await _context.SaveChangesAsync();return Ok(new{mensaje="Responsable asignado correctamente.",idEquipo,idUsuarioResponsable=idUsuario});
     }
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idEquipo:int}")]
     public async Task<IActionResult> EliminarEquipo(int idEquipo)
     {

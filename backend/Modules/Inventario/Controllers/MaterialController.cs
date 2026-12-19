@@ -1,9 +1,10 @@
 ﻿using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
-
+[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class MaterialController : ControllerBase
@@ -14,7 +15,7 @@ public class MaterialController : ControllerBase
     {
         _context = context;
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpPost]
     public async Task<ActionResult<MaterialResponseDto>> CrearMaterial(
         MaterialCreateDto dto)
@@ -78,7 +79,7 @@ public class MaterialController : ControllerBase
 
         return Ok(Mapear(material));
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpPut("{idMaterial:int}")]
     public async Task<ActionResult<MaterialResponseDto>> ModificarMaterial(
         int idMaterial, MaterialModifyDto dto)
@@ -114,7 +115,7 @@ public class MaterialController : ControllerBase
 
         return Ok(Mapear(material));
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idMaterial:int}")]
     public async Task<IActionResult> EliminarMaterial(int idMaterial)
     {

@@ -1,7 +1,11 @@
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace backend.Modules;
+
+
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class TipoTrabajoController : ControllerBase
@@ -20,6 +24,7 @@ public class TipoTrabajoController : ControllerBase
         var x=await _context.TiposTrabajo.AsNoTracking().FirstOrDefaultAsync(x=>x.IdTipoTrabajo==id && x.DeletedAt==null);
         return x is null ? NotFound(new { mensaje="Tipo de trabajo no encontrado." }) : Ok(Mapear(x));
     }
+    [Authorize(Roles = "Administrador")]
     [HttpPost]
     public async Task<ActionResult<TipoTrabajoResponseDto>> CrearTipoTrabajo(TipoTrabajoCreateDto dto)
     {
@@ -27,6 +32,7 @@ public class TipoTrabajoController : ControllerBase
         var x=new TipoTrabajo { Nombre=nombre, UnidadMedida=dto.UnidadMedida, PrecioBase=dto.PrecioBase, Estado=dto.Estado ?? "Activo", CreatedAt=DateTime.UtcNow, UpdatedAt=DateTime.UtcNow };
         _context.TiposTrabajo.Add(x); await _context.SaveChangesAsync(); return CreatedAtAction(nameof(ObtenerTipoTrabajo),new { id=x.IdTipoTrabajo },Mapear(x));
     }
+    [Authorize(Roles = "Administrador")]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<TipoTrabajoResponseDto>> ActualizarTipoTrabajo(int id, TipoTrabajoUpdateDto dto)
     {
@@ -36,6 +42,7 @@ public class TipoTrabajoController : ControllerBase
         x.Nombre=nombre; x.UnidadMedida=dto.UnidadMedida; x.PrecioBase=dto.PrecioBase; x.Estado=dto.Estado ?? x.Estado; x.UpdatedAt=DateTime.UtcNow;
         await _context.SaveChangesAsync(); return Ok(Mapear(x));
     }
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> EliminarTipoTrabajo(int id)
     {

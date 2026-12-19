@@ -1,9 +1,10 @@
 ﻿using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
-
+[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class CategoriaMaterialController : ControllerBase
@@ -14,7 +15,7 @@ public class CategoriaMaterialController : ControllerBase
     {
         _context = context;
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpPost]
     public async Task<ActionResult<CategoriaMaterialResponseDto>> CrearCategoria(
         CategoriaMaterialCreateDto dto)
@@ -71,7 +72,7 @@ public class CategoriaMaterialController : ControllerBase
 
         return Ok(Mapear(categoria));
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpPut("{idCategoria:int}")]
     public async Task<ActionResult<CategoriaMaterialResponseDto>> ModificarCategoria(
         int idCategoria, CategoriaMaterialModifyDto dto)
@@ -103,7 +104,12 @@ public class CategoriaMaterialController : ControllerBase
 
         return Ok(Mapear(categoria));
     }
+    
+    
+    
+    
 
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idCategoria:int}")]
     public async Task<IActionResult> EliminarCategoria(int idCategoria)
     {

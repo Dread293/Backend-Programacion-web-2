@@ -1,9 +1,10 @@
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
-
+[Authorize(Roles = "Administrador,Secretaria")]
 [Route("api/[controller]")]
 [ApiController]
 public class ProformaController : ControllerBase

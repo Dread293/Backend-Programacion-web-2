@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Modules
 {
-    [Authorize]
+    // CLASE: reemplaza el [Authorize] que ya tiene
+    [Authorize(Roles = "Administrador")]    
     [Route("api/[controller]")]
     [ApiController]
     public class ProveedorController : ControllerBase

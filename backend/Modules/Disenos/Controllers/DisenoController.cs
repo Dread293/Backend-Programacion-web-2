@@ -1,9 +1,10 @@
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
-
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class DisenoController : ControllerBase
@@ -37,7 +38,7 @@ public class DisenoController : ControllerBase
             .FirstOrDefaultAsync(x => x.IdDiseno == idDiseno);
         return item is null ? NotFound(new { mensaje = "Diseño no encontrado." }) : Ok(Mapear(item));
     }
-
+    [Authorize(Roles = "Administrador,Disenador")]
     [HttpPost]
     public async Task<ActionResult<DisenoResponseDto>> CrearDiseno(DisenoCreateDto dto)
     {
@@ -56,7 +57,7 @@ public class DisenoController : ControllerBase
         await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(ObtenerDisenoPorId), new { idDiseno = item.IdDiseno }, Mapear(item));
     }
-
+    [Authorize(Roles = "Administrador,Disenador")]
     [HttpPatch("{idDiseno:int}")]
     public async Task<ActionResult<DisenoResponseDto>> ActualizarDiseno(int idDiseno, DisenoUpdateDto dto)
     {
@@ -71,6 +72,7 @@ public class DisenoController : ControllerBase
         await _context.SaveChangesAsync();
         return Ok(Mapear(await _context.Disenos.AsNoTracking().Include(x => x.Disenador).ThenInclude(x => x!.Usuario).Include(x => x.Archivos).FirstAsync(x => x.IdDiseno == idDiseno)));
     }
+    [Authorize(Roles = "Administrador,Secretaria")]
 
     [HttpPatch("{idDiseno:int}/asignar-disenador/{idUsuario:int}")]
     public async Task<IActionResult> AsignarDisenador(int idDiseno, int idUsuario)
@@ -83,6 +85,8 @@ public class DisenoController : ControllerBase
         return Ok(new { mensaje = "Diseñador asignado correctamente." });
     }
 
+
+    [Authorize(Roles = "Administrador,Disenador")]
     // Recibe multipart/form-data: archivo (obligatorio), version (opcional), idPedido (opcional).
     [HttpPost("{idDiseno:int}/archivos")]
     [Consumes("multipart/form-data")]
@@ -117,7 +121,7 @@ public class DisenoController : ControllerBase
         var archivos = await _context.ArchivosAdjuntos.AsNoTracking().Where(x => x.IdDiseno == idDiseno).OrderByDescending(x => x.FechaCarga).ToListAsync();
         return Ok(archivos.Select(MapearArchivo));
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idDiseno:int}")]
     public async Task<IActionResult> EliminarDiseno(int idDiseno)
     {

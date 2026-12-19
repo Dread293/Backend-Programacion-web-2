@@ -1,9 +1,10 @@
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
-
+[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class PedidoController : ControllerBase
@@ -15,6 +16,7 @@ public class PedidoController : ControllerBase
         _context = context;
     }
 
+    [Authorize(Roles = "Administrador,Secretaria")]
     [HttpPost]
     public async Task<ActionResult<PedidoResponseDto>> CrearPedido(PedidoCreateDto dto)
     {
@@ -97,6 +99,7 @@ public class PedidoController : ControllerBase
         return Ok(Mapear(pedido));
     }
 
+    [Authorize(Roles = "Administrador,Secretaria")]
     [HttpPatch("{idPedido:int}")]
     public async Task<ActionResult<PedidoResponseDto>> ModificarPedido(
         int idPedido, PedidoModifyDto dto)
@@ -129,6 +132,7 @@ public class PedidoController : ControllerBase
         return Ok(await ObtenerPedidoCompleto(idPedido));
     }
 
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idPedido:int}")]
     public async Task<IActionResult> EliminarPedido(int idPedido)
     {
@@ -172,7 +176,7 @@ public class PedidoController : ControllerBase
 
         return Ok(detalles.Select(MapearDetalle).ToList());
     }
-
+    [Authorize(Roles = "Administrador,Secretaria")]
     [HttpPost("{idPedido:int}/detalles")]
     public async Task<ActionResult<DetallePedidoResponseDto>> AgregarDetalle(
         int idPedido, DetallePedidoItemDto dto)
@@ -192,7 +196,7 @@ public class PedidoController : ControllerBase
 
         return Ok(MapearDetalle(detalle));
     }
-
+    [Authorize(Roles = "Administrador,Secretaria")]
     [HttpPatch("{idPedido:int}/detalles/{idDetalle:int}")]
     public async Task<ActionResult<DetallePedidoResponseDto>> ModificarDetalle(
         int idPedido, int idDetalle, DetallePedidoModifyDto dto)
@@ -222,7 +226,7 @@ public class PedidoController : ControllerBase
         await _context.SaveChangesAsync();
         return Ok(MapearDetalle(detalle));
     }
-
+    [Authorize(Roles = "Administrador,Secretaria")]
     [HttpDelete("{idPedido:int}/detalles/{idDetalle:int}")]
     public async Task<IActionResult> EliminarDetalle(int idPedido, int idDetalle)
     {

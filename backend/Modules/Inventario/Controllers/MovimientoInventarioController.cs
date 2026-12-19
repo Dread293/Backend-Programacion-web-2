@@ -1,10 +1,11 @@
 ﻿using System.Data;
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
-
+[Authorize(Roles = "Administrador,PersonalTaller")]
 [Route("api/[controller]")]
 [ApiController]
 public class MovimientoInventarioController : ControllerBase

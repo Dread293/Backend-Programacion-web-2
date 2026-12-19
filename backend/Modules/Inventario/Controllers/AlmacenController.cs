@@ -1,9 +1,10 @@
 ﻿using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
-
+[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class AlmacenController : ControllerBase
@@ -14,7 +15,7 @@ public class AlmacenController : ControllerBase
     {
         _context = context;
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpPost]
     public async Task<ActionResult<AlmacenResponseDto>> CrearAlmacen(
         AlmacenCreateDto dto)
@@ -67,7 +68,7 @@ public class AlmacenController : ControllerBase
 
         return Ok(Mapear(almacen));
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpPut("{idAlmacen:int}")]
     public async Task<ActionResult<AlmacenResponseDto>> ModificarAlmacen(
         int idAlmacen, AlmacenModifyDto dto)
@@ -93,7 +94,7 @@ public class AlmacenController : ControllerBase
 
         return Ok(Mapear(almacen));
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idAlmacen:int}")]
     public async Task<IActionResult> EliminarAlmacen(int idAlmacen)
     {
@@ -123,7 +124,7 @@ public class AlmacenController : ControllerBase
 
         return NoContent();
     }
-
+    
     [HttpGet("{idAlmacen:int}/stock")]
     public async Task<ActionResult<List<StockAlmacenResponseDto>>> ObtenerStockAlmacen(
         int idAlmacen)

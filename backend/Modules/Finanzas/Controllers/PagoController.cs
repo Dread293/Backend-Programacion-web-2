@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Modules;
 
+
+[Authorize(Roles = "Administrador,Secretaria")]
 [Route("api/[controller]")]
 [ApiController]
 [Authorize(Roles = "Administrador")]
@@ -72,7 +74,7 @@ public class PagoController : ControllerBase
             return NotFound(new { mensaje = ex.Message });
         }
     }
-
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> EliminarPago(int id)
     {

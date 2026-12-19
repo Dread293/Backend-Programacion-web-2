@@ -1,8 +1,9 @@
 using backend.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace backend.Modules;
-
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class OrdenTrabajoController : ControllerBase
@@ -25,6 +26,8 @@ public class OrdenTrabajoController : ControllerBase
         var x = await _context.OrdenesTrabajo.AsNoTracking().Include(x => x.Ejecutor).ThenInclude(x => x!.Usuario).FirstOrDefaultAsync(x => x.IdTarea == idTarea);
         return x is null ? NotFound(new { mensaje = "Orden de trabajo no encontrada." }) : Ok(Mapear(x));
     }
+
+    [Authorize(Roles = "Administrador,Secretaria")]
     [HttpPost]
     public async Task<ActionResult<OrdenTrabajoResponseDto>> CrearOrden(OrdenTrabajoCreateDto dto)
     {
@@ -37,6 +40,7 @@ public class OrdenTrabajoController : ControllerBase
         _context.OrdenesTrabajo.Add(item); await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(ObtenerOrdenPorId), new { idTarea=item.IdTarea }, Mapear(item));
     }
+    [Authorize(Roles = "Administrador,Secretaria")]
     [HttpPatch("{idTarea:int}")]
     public async Task<ActionResult<OrdenTrabajoResponseDto>> ActualizarOrden(int idTarea, OrdenTrabajoUpdateDto dto)
     {
@@ -51,6 +55,7 @@ public class OrdenTrabajoController : ControllerBase
         item.UpdatedAt=DateTime.UtcNow; await _context.SaveChangesAsync();
         return Ok(Mapear(await _context.OrdenesTrabajo.AsNoTracking().Include(x => x.Ejecutor).ThenInclude(x => x!.Usuario).FirstAsync(x => x.IdTarea == idTarea)));
     }
+    [Authorize(Roles = "Administrador")]
     [HttpPatch("{idTarea:int}/asignar-ejecutor/{idUsuario:int}")]
     public async Task<IActionResult> AsignarEjecutor(int idTarea, int idUsuario)
     {
@@ -60,6 +65,9 @@ public class OrdenTrabajoController : ControllerBase
         item.IdUsuarioEjecuta=idUsuario; item.UpdatedAt=DateTime.UtcNow; await _context.SaveChangesAsync();
         return Ok(new { mensaje = "Ejecutor asignado correctamente.", idTarea, idUsuarioEjecuta=idUsuario });
     }
+
+    [Authorize(Roles = "Administrador,PersonalTaller")]
+
     [HttpPatch("{idTarea:int}/avance")]
     public async Task<IActionResult> ActualizarAvance(int idTarea, ActualizarAvanceOrdenDto dto)
     {
@@ -71,6 +79,8 @@ public class OrdenTrabajoController : ControllerBase
         item.UpdatedAt=DateTime.UtcNow; await _context.SaveChangesAsync();
         return Ok(new { mensaje="Avance actualizado correctamente.", idTarea=item.IdTarea, avancePct=item.AvancePct, estado=item.Estado, fechaFin=item.FechaFin });
     }
+
+    [Authorize(Roles = "Administrador")]
     [HttpDelete("{idTarea:int}")]
     public async Task<IActionResult> EliminarOrden(int idTarea)
     {
