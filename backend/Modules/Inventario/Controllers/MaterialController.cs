@@ -1,20 +1,29 @@
-﻿using backend.Infrastructure.Data;
+﻿
+using backend.Infrastructure.Data;
+using backend.Infrastructure.WebSockets;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
+
 [Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class MaterialController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
+    private readonly IHubContext<NotificacionHub> _hubContext;
 
-    public MaterialController(ApplicationDbContext context)
+    public MaterialController(
+        ApplicationDbContext context,
+        IHubContext<NotificacionHub> hubContext)
     {
         _context = context;
+        _hubContext = hubContext;
     }
+
     [Authorize(Roles = "Administrador")]
     [HttpPost]
     public async Task<ActionResult<MaterialResponseDto>> CrearMaterial(
@@ -45,6 +54,8 @@ public class MaterialController : ControllerBase
 
         _context.Materiales.Add(material);
         await _context.SaveChangesAsync();
+
+        await NotificarInventarioActualizado();
 
         return CreatedAtAction(
             nameof(ObtenerMaterialPorId),
@@ -79,6 +90,7 @@ public class MaterialController : ControllerBase
 
         return Ok(Mapear(material));
     }
+
     [Authorize(Roles = "Administrador")]
     [HttpPut("{idMaterial:int}")]
     public async Task<ActionResult<MaterialResponseDto>> ModificarMaterial(
@@ -113,8 +125,11 @@ public class MaterialController : ControllerBase
 
         await _context.SaveChangesAsync();
 
+        await NotificarInventarioActualizado();
+
         return Ok(Mapear(material));
     }
+
     [Authorize(Roles = "Administrador")]
     [HttpDelete("{idMaterial:int}")]
     public async Task<IActionResult> EliminarMaterial(int idMaterial)
@@ -132,7 +147,22 @@ public class MaterialController : ControllerBase
 
         await _context.SaveChangesAsync();
 
+        await NotificarInventarioActualizado();
+
         return NoContent();
+    }
+
+    private async Task NotificarInventarioActualizado()
+    {
+        try
+        {
+            await _hubContext.Clients.All.SendAsync("InventarioActualizado");
+        }
+        catch
+        {
+            // Un fallo de SignalR no debe invalidar un cambio
+            // que ya fue guardado correctamente en la base de datos.
+        }
     }
 
     private static MaterialResponseDto Mapear(Material m) => new(

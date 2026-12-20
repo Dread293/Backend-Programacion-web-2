@@ -235,11 +235,12 @@ public class EnvioComunicacionService
     }
 
     // Actualizar envio
+    // Actualizar envio
     public async Task<EnvioComunicacionResponseDto?> ActualizarEnvioAsync(
-    int id,
-    EnvioComunicacionUpdateDto dto,
-    int idUsuario,
-    bool esAdministrador)
+        int id,
+        EnvioComunicacionUpdateDto dto,
+        int idUsuario,
+        bool esAdministrador)
     {
         var envio = await _context.Set<EnvioComunicacion>()
             .FirstOrDefaultAsync(e => e.IdEnvio == id);
@@ -247,11 +248,9 @@ public class EnvioComunicacionService
         if (envio == null)
             return null;
 
-        // Solo el administrador o el remitente pueden modificar.
         if (!esAdministrador && envio.IdUsuarioRemitente != idUsuario)
             return null;
 
-        // Solo el administrador puede modificar el estado.
         if (esAdministrador && !string.IsNullOrWhiteSpace(dto.Estado))
         {
             var nuevoEstado = dto.Estado.Trim().ToUpperInvariant();
@@ -265,74 +264,67 @@ public class EnvioComunicacionService
             envio.Estado = nuevoEstado;
         }
 
-        // El remitente y el administrador pueden modificar el contenido.
         envio.Canal = dto.Canal;
         envio.Destinatario = dto.Destinatario;
         envio.Asunto = dto.Asunto;
         envio.Mensaje = dto.Mensaje;
-
         envio.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
 
+        await NotificarCambioEnvioAsync(
+            envio,
+            "ComunicacionActualizada"
+        );
+
         return await ConvertirAResponseDtoAsync(envio, idUsuario);
     }
 
-    // Marcar envio como leido
-    
-        public async Task<bool> MarcarComoLeidoAsync(
+        // Marcar envio como leido
+    public async Task<bool> MarcarComoLeidoAsync(
         int id,
         int idUsuario)
-        {
-            // Comprobar que la comunicación existe.
-            var envio = await _context.EnviosComunicacion
-                .FirstOrDefaultAsync(e => e.IdEnvio == id);
+    {
+        var envio = await _context.EnviosComunicacion
+            .FirstOrDefaultAsync(e => e.IdEnvio == id);
 
-            if (envio == null)
-                return false;
+        if (envio == null)
+            return false;
 
-            // Comprobar que el usuario puede recibir esta comunicación.
-            var usuario = await _context.Usuarios
+        var usuario = await _context.Usuarios
             .AsNoTracking()
             .Where(u =>
                 u.UsuarioId == idUsuario &&
                 u.DeletedAt == null)
             .Select(u => new
             {
-            u.RolId,
-            RolActivo = u.Rol != null &&
-                        u.Rol.DeletedAt == null
+                u.RolId,
+                RolActivo = u.Rol != null &&
+                            u.Rol.DeletedAt == null
             })
-        .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync();
 
         if (usuario == null)
             return false;
 
         var rolId = usuario.RolActivo ? usuario.RolId : null;
-
         string alcance = envio.TipoAlcance?.ToUpperInvariant() ?? "";
 
         bool puedeLeer =
             alcance == "GENERAL" ||
-            (
-                alcance == "INDIVIDUAL" &&
-                envio.IdUsuarioDestinatario == idUsuario
-            ) ||
-            (
-                alcance == "ROL" &&
-                envio.IdRolDestino == rolId
-            );
+            (alcance == "INDIVIDUAL" &&
+            envio.IdUsuarioDestinatario == idUsuario) ||
+            (alcance == "ROL" &&
+            envio.IdRolDestino == rolId);
 
         if (!puedeLeer)
             return false;
 
-        // Buscar si ya existe un registro de lectura.
         var lectura = await _context.LecturasEnvios
             .FirstOrDefaultAsync(l =>
                 l.IdEnvio == id &&
                 l.IdUsuario == idUsuario);
 
-        // Registrar la lectura solamente una vez.
         if (lectura == null)
         {
             lectura = new LecturaEnvio
@@ -346,6 +338,11 @@ public class EnvioComunicacionService
             await _context.SaveChangesAsync();
         }
 
+        // Actualizar las demás sesiones del mismo usuario.
+        await _hubContext.Clients
+            .Group($"usuario_{idUsuario}")
+            .SendAsync("ComunicacionLeida", id);
+
         return true;
     }
 
@@ -357,6 +354,7 @@ public class EnvioComunicacionService
     }
 
     // Eliminar envio
+    // Eliminar envio
     public async Task<bool> EliminarEnvioAsync(int id)
     {
         var envio = await _context.EnviosComunicacion
@@ -365,24 +363,31 @@ public class EnvioComunicacionService
         if (envio == null)
             return false;
 
-        // No eliminar si existen notificaciones relacionadas.
         bool tieneNotificaciones = await _context.NotificacionesInternas
             .AnyAsync(n => n.IdEnvio == id);
 
         if (tieneNotificaciones)
             return false;
 
-        // Eliminar primero los registros individuales de lectura.
+        // Guardar los destinatarios antes de eliminar el envío.
+        var usuariosNotificados =
+            await ObtenerUsuariosNotificadosAsync(envio);
+
         var lecturas = await _context.LecturasEnvios
             .Where(l => l.IdEnvio == id)
             .ToListAsync();
 
         _context.LecturasEnvios.RemoveRange(lecturas);
-
-        // Eliminar la comunicación.
         _context.EnviosComunicacion.Remove(envio);
 
         await _context.SaveChangesAsync();
+
+        foreach (var usuarioId in usuariosNotificados)
+        {
+            await _hubContext.Clients
+                .Group($"usuario_{usuarioId}")
+                .SendAsync("ComunicacionEliminada", id);
+        }
 
         return true;
     }
@@ -442,6 +447,69 @@ public class EnvioComunicacionService
     }
 
 
+
+    // Obtener destinatarios y remitente de una comunicación.
+private async Task<List<int>> ObtenerUsuariosNotificadosAsync(
+    EnvioComunicacion envio)
+{
+    List<int> destinatarios;
+
+    string alcance = envio.TipoAlcance?.ToUpperInvariant() ?? "";
+
+    switch (alcance)
+    {
+        case "GENERAL":
+            destinatarios = await _context.Usuarios
+                .Where(u =>
+                    u.DeletedAt == null &&
+                    u.Estado != "Inactivo")
+                .Select(u => u.UsuarioId)
+                .ToListAsync();
+            break;
+
+        case "INDIVIDUAL":
+            destinatarios = envio.IdUsuarioDestinatario.HasValue
+                ? new List<int> { envio.IdUsuarioDestinatario.Value }
+                : new List<int>();
+            break;
+
+        case "ROL":
+            destinatarios = await _context.Usuarios
+                .Where(u =>
+                    u.RolId == envio.IdRolDestino &&
+                    u.DeletedAt == null &&
+                    u.Estado != "Inactivo" &&
+                    u.Rol != null &&
+                    u.Rol.DeletedAt == null)
+                .Select(u => u.UsuarioId)
+                .ToListAsync();
+            break;
+
+        default:
+            destinatarios = new List<int>();
+            break;
+    }
+
+    // El remitente también debe actualizar su propia lista.
+        destinatarios.Add(envio.IdUsuarioRemitente);
+
+        return destinatarios.Distinct().ToList();
+    }
+
+    // Notificar cambios de una comunicación a quienes pueden verla.
+    private async Task NotificarCambioEnvioAsync(
+        EnvioComunicacion envio,
+        string evento)
+    {
+        var usuarios = await ObtenerUsuariosNotificadosAsync(envio);
+
+        foreach (var usuarioId in usuarios)
+        {
+            await _hubContext.Clients
+                .Group($"usuario_{usuarioId}")
+                .SendAsync(evento, envio.IdEnvio);
+        }
+    }
     private async Task<EnvioComunicacionResponseDto> ConvertirAResponseDtoAsync(
     EnvioComunicacion envio,
     int idUsuario)

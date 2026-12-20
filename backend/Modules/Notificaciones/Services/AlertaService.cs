@@ -1,4 +1,7 @@
+
 using backend.Infrastructure.Data;
+using backend.Infrastructure.WebSockets;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
@@ -6,10 +9,14 @@ namespace backend.Modules;
 public class AlertaService
 {
     private readonly ApplicationDbContext _context;
+    private readonly IHubContext<NotificacionHub> _hubContext;
 
-    public AlertaService(ApplicationDbContext context)
+    public AlertaService(
+        ApplicationDbContext context,
+        IHubContext<NotificacionHub> hubContext)
     {
         _context = context;
+        _hubContext = hubContext;
     }
 
     // Crear una alerta
@@ -29,6 +36,11 @@ public class AlertaService
 
         await _context.SaveChangesAsync();
 
+        await _hubContext.Clients.All.SendAsync(
+            "AlertaCreada",
+            alerta.IdAlerta
+        );
+
         return ConvertirAResponseDto(alerta);
     }
 
@@ -44,8 +56,7 @@ public class AlertaService
     }
 
     // Obtener una alerta por ID
-    public async Task<AlertaResponseDto?> ObtenerAlertaPorIdAsync(
-        int id)
+    public async Task<AlertaResponseDto?> ObtenerAlertaPorIdAsync(int id)
     {
         var alerta = await _context.Set<Alerta>()
             .AsNoTracking()
@@ -75,6 +86,11 @@ public class AlertaService
 
         await _context.SaveChangesAsync();
 
+        await _hubContext.Clients.All.SendAsync(
+            "AlertaActualizada",
+            alerta.IdAlerta
+        );
+
         return ConvertirAResponseDto(alerta);
     }
 
@@ -90,6 +106,11 @@ public class AlertaService
         _context.Set<Alerta>().Remove(alerta);
 
         await _context.SaveChangesAsync();
+
+        await _hubContext.Clients.All.SendAsync(
+            "AlertaEliminada",
+            id
+        );
 
         return true;
     }

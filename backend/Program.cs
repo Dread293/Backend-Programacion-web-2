@@ -50,7 +50,9 @@ var frontendUrl = (builder.Configuration["OAuth:FrontendUrl"] ?? "http://localho
 builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
     policy.WithOrigins(frontendUrl)
           .AllowAnyHeader()
-          .AllowAnyMethod()));
+          .AllowAnyMethod()
+          .AllowCredentials()
+          ));
 
 // Conexión a PostgreSQL
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

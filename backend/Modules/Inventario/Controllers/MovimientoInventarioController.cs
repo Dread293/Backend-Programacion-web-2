@@ -1,20 +1,28 @@
-﻿using System.Data;
+﻿
+using System.Data;
 using backend.Infrastructure.Data;
+using backend.Infrastructure.WebSockets;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.Modules;
+
 [Authorize(Roles = "Administrador,PersonalTaller")]
 [Route("api/[controller]")]
 [ApiController]
 public class MovimientoInventarioController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
+    private readonly IHubContext<NotificacionHub> _hubContext;
 
-    public MovimientoInventarioController(ApplicationDbContext context)
+    public MovimientoInventarioController(
+        ApplicationDbContext context,
+        IHubContext<NotificacionHub> hubContext)
     {
         _context = context;
+        _hubContext = hubContext;
     }
 
     [HttpPost]
@@ -133,7 +141,24 @@ public class MovimientoInventarioController : ControllerBase
             _context.MovimientosInventario.Add(movimiento);
 
             await _context.SaveChangesAsync();
+
+            // Confirmar la transacción antes de notificar a los clientes.
             await transaccion.CommitAsync();
+
+            // Notificar a todas las sesiones conectadas que el inventario cambió.
+            try
+            {
+                Console.WriteLine("INVENTARIO: intentando enviar evento SignalR");
+
+                await _hubContext.Clients.All.SendAsync("InventarioActualizado");
+
+                Console.WriteLine("INVENTARIO: evento SignalR enviado correctamente");
+            }
+            catch
+            {
+                // Un fallo de SignalR no debe invalidar un movimiento
+                // que ya fue guardado correctamente en la base de datos.
+            }
 
             var respuesta = await _context.MovimientosInventario
                 .AsNoTracking()
@@ -230,4 +255,3 @@ public class MovimientoInventarioController : ControllerBase
         return Ok(movimiento);
     }
 }
-

@@ -117,6 +117,7 @@ public class NotificacionService
     }
 
     // Actualizar una notificacion
+    // Actualizar una notificacion
     public async Task<NotificacionResponseDto?> ActualizarNotificacionAsync(
         int id,
         NotificacionUpdateDto dto)
@@ -134,9 +135,15 @@ public class NotificacionService
 
         await _context.SaveChangesAsync();
 
+        await _hubContext.Clients.All.SendAsync(
+            "NotificacionActualizada",
+            id
+        );
+
         return ConvertirAResponseDto(notificacion);
     }
 
+    // Marcar una notificacion como leida
     // Marcar una notificacion como leida
     public async Task<bool> MarcarComoLeidaAsync(
         int notificacionId,
@@ -155,9 +162,15 @@ public class NotificacionService
 
         await _context.SaveChangesAsync();
 
+        await _hubContext.Clients.All.SendAsync(
+            "NotificacionActualizada",
+            notificacionId
+        );
+
         return true;
     }
 
+    // Eliminar una notificacion
     // Eliminar una notificacion
     public async Task<bool> EliminarNotificacionAsync(int id)
     {
@@ -171,6 +184,12 @@ public class NotificacionService
         _context.Set<NotificacionInterna>().Remove(notificacion);
 
         await _context.SaveChangesAsync();
+
+        // Avisar a todos los clientes conectados que se eliminó una notificación.
+        await _hubContext.Clients.All.SendAsync(
+            "NotificacionEliminada",
+            id
+        );
 
         return true;
     }
